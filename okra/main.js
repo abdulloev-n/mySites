@@ -13,6 +13,7 @@ const NAME = 'OCHRE';
 const FLOOR = -0.25;
 
 const canvas = $('#scene');
+const touch = matchMedia('(pointer: coarse)').matches; // phones get a lighter render
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -21,7 +22,7 @@ try {
   $('#loader').remove();
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 1.75));
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -56,10 +57,12 @@ sun.position.set(-24, 34, 16);
 sun.target.position.set(1, 0, -5);
 sun.map = gobo;
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(touch ? 1024 : 2048);
 sun.shadow.camera.near = 10;
 sun.shadow.camera.far = 100;
 sun.shadow.bias = -0.0002;
+sun.shadow.normalBias = 0.02;
+sun.shadow.radius = 3;
 const fill = new THREE.DirectionalLight(0xfff0dc, 0.7);
 fill.position.set(8, 10, 12);
 const under = new THREE.DirectionalLight(0xffffff, 4);
@@ -110,7 +113,7 @@ const glow = flatPlane(28, 15, 0.02, paint(256, 128, (x) => {
 }), { blending: THREE.AdditiveBlending, toneMapped: false });
 
 /* ---------- model ---------- */
-const { board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims } = buildBoard(scene);
+const { occlusion, board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims } = buildBoard(scene);
 const hiMat = new THREE.MeshStandardMaterial({ color: 0xffb000, emissive: 0xff9a00, emissiveIntensity: 0.45, roughness: 0.5 });
 const big = buildSwitch(scene);
 const setCable = buildCable(board);
@@ -224,6 +227,9 @@ function apply(time) {
   const s = now;
   scene.background.copy(s.color);
   scene.fog.color.copy(s.color);
+  // narrow screens stand further back, so the fog has to move with them
+  scene.fog.near = 80 * farness();
+  scene.fog.far = 150 * farness();
   room.material.color.copy(s.color);
   sun.intensity = s.sun * finish.sun;
   fill.intensity = s.fill;
@@ -261,16 +267,21 @@ function apply(time) {
     cap.rotation.x = s.lift * u.z * 0.07;
   });
   setCable(s.cable);
+  // the shade under the keys belongs to an assembled board only
+  const seated = clamp(1 - s.spread * 5, 0, 1) * clamp(s.snap * 8 - 7, 0, 1) * clamp(1 - s.lift * 4, 0, 1);
+  occlusion.material.opacity = seated * (1 - s.bare);
 
   // x-ray: solids fade, edges appear
   const see = s.xray > 0.01;
   for (const m of Object.values(M)) {
-    if (m.transparent !== see) {
-      m.transparent = see;
-      m.depthWrite = !see;
+    const own = m.userData.opacity ?? 1;
+    const clear = see || own < 1;
+    if (m.transparent !== clear) {
+      m.transparent = clear;
+      m.depthWrite = !clear;
       m.needsUpdate = true;
     }
-    m.opacity = 1 - s.xray * 0.96;
+    m.opacity = own * (1 - s.xray * 0.96);
   }
   lineMat.opacity = s.xray * 0.85;
   lines.forEach((l) => { l.visible = see; });
@@ -303,6 +314,7 @@ function apply(time) {
   M.mod.color.set(finish.mod);
   M.accent.color.set(finish.accent);
   M.case.color.set(finish.case);
+  M.cable.color.set(finish.accent);
   big.capMat.color.set(finish.accent);
   big.stemMat.color.set(finish.accent);
   caps.forEach((cap) => {
