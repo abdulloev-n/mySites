@@ -1,0 +1,105 @@
+/* House page. Spacing, type and line-height tokens come from styles.css. */
+.cover{position:relative;min-height:min(max(92svh,560px),100svh);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:var(--white)}
+.cover-media{position:absolute;inset:0;background:#77797a}
+.cover-media::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,14,12,.45),rgba(20,14,12,.05) 35%,rgba(20,14,12,.7))}
+.cover-body{position:relative;padding:var(--s7) var(--pad) var(--s5)}
+.cover h1{font-size:var(--d2)}
+.crumbs{font-size:var(--t14)}
+.crumbs a{display:inline-block;padding:var(--s1) 0;text-decoration:underline;text-underline-offset:4px}
+.cover-title{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3);margin:var(--s2) 0 var(--s3)}
+.cover-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);padding-top:var(--s3);border-top:1px solid rgba(255,255,255,.35);font-weight:500}
+
+.story{padding:var(--sec) var(--pad);text-align:center;color:var(--olive)}
+.story>p{max-width:22em;margin-inline:auto;font:400 var(--d3)/var(--lh-h) var(--serif)}
+.story ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1) var(--s4);margin-top:var(--s5);font-size:var(--t14);color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding:0 var(--pad)}
+.shot{display:block;border:0;padding:0;background:none;cursor:zoom-in}
+.shot .media{display:block;aspect-ratio:4/5}
+.shot:first-child{grid-column:1/-1}
+.shot:first-child .media{aspect-ratio:16/9}
+.shot:nth-child(n+4) .media{aspect-ratio:4/3}
+.gallery-more{padding:var(--s2) var(--pad) 0;text-align:center}
+button.arrow{border:0;background:none;color:var(--olive);font:500 var(--t16)/var(--lh-b) var(--sans);cursor:pointer}
+
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);padding:var(--sec) var(--pad)}
+.rooms h2,.book h2,.where h2,.others h2{font:400 var(--d3)/var(--lh-h) var(--serif);color:var(--olive)}
+.rooms dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s2);padding:var(--s3) 0;border-top:1px solid var(--hair)}
+.rooms dt{font:400 var(--t20)/var(--lh-b) var(--serif);color:var(--olive)}
+.rooms dd{color:var(--muted)}
+
+.book{padding:var(--sec) 0;background:var(--paper);text-align:center}
+.book>h2,.book>p{padding-inline:var(--pad)}
+.book>p{margin-top:var(--s2)}
+main .book .finder{margin-top:var(--s5);margin-bottom:0;text-align:left}
+.quote:not(:empty){margin-top:var(--s3);font:400 var(--t20)/var(--lh-b) var(--serif);color:var(--olive)}
+.quote a{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.book .good{margin-top:var(--s4);font-size:var(--t14);color:var(--muted)}
+
+.where{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap);align-items:center;padding:var(--sec) var(--pad)}
+.where-map{position:relative}
+.where-map img{display:block;width:100%;height:auto}
+.where-pin{position:absolute;width:24px;height:24px;translate:-50% -50%;border-radius:50%;background:var(--olive);border:3px solid var(--white);box-shadow:0 0 0 var(--s1) rgba(63,42,29,.2)}
+.where p{margin-top:var(--s2)}
+
+.others{padding:0 var(--pad) var(--sec)}
+.others h2{margin-bottom:var(--s4)}
+.others ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.others a{display:block}
+.others .media{aspect-ratio:4/3;margin-bottom:var(--s2)}
+.others h3{font:400 var(--card)/var(--lh-h) var(--serif);color:var(--olive)}
+.others p{font-size:var(--t14);color:var(--muted)}
+
+dialog{border:0;padding:var(--s3);color:var(--olive);background:var(--white)}
+.viewer{width:100%;height:100%;max-width:100%;max-height:100%}
+.viewer[open]{display:flex}
+.viewer>.icon-btn{align-self:flex-end}
+.viewer figure{flex:1;min-height:0}
+.viewer figure img{width:100%;height:100%;object-fit:contain}
+.viewer-nav{display:flex;justify-content:center;align-items:center;gap:var(--s4)}
+.viewer-nav .icon-btn{width:48px;height:48px;border-color:var(--hair)}
+.viewer>.icon-btn,.plan .icon-btn{border-color:var(--hair)}
+.plan .icon-btn{align-self:flex-end}
+.plan{margin:auto;width:min(720px,calc(100% - 32px))}
+.plan::backdrop{background:rgba(20,14,12,.5)}
+.plan[open]{display:flex}
+.plan-sheet svg{display:block;width:100%;height:auto;max-height:max(280px,calc(100dvh - 184px));margin-inline:auto}
+.plan-sheet .room{fill:none;stroke:var(--olive);stroke-width:5}
+.plan-sheet .shell{fill:none;stroke:var(--olive);stroke-width:11}
+.plan-sheet .gap{stroke:var(--white);stroke-width:13}
+.plan-sheet .door{fill:none;stroke:var(--olive);stroke-width:1.5}
+.plan-sheet .thin{fill:none;stroke:#9c8b7e;stroke-width:1.5}
+.plan-sheet .out{fill:var(--paper);stroke:#9c8b7e;stroke-width:1.5;stroke-dasharray:6 6}
+.plan-sheet .pool{fill:#dde5e4;stroke:#8fa2a0;stroke-width:1.5}
+.plan-sheet .tree{fill:none;stroke:#8d9379;stroke-width:1.5}
+.plan-sheet text{text-anchor:middle;fill:var(--olive);font-family:var(--serif);font-size:27px;paint-order:stroke;stroke:var(--white);stroke-width:6px;stroke-linejoin:round}
+.plan-sheet .out~text{stroke:none}
+.plan-sheet text.note{font-size:22px;fill:var(--muted);stroke:none}
+@media (max-height:479px){
+  .plan-sheet>svg{max-height:none;max-width:440px}
+  .plan .icon-btn{position:sticky;top:0;z-index:1;flex:none;background:var(--white)}
+}
+.plan-floors{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3) var(--s2)}
+.plan-floors figure{width:calc((100% - var(--s2) * 2) / 3)}
+@media (max-width:599px){.plan-floors figure{width:calc((100% - var(--s2)) / 2)}}
+.plan-floors svg{max-height:none}
+.plan-floors figcaption{margin-top:var(--s1);text-align:center;font-size:var(--t14);line-height:var(--lh-h)}
+.plan p{font-size:var(--t12);color:var(--muted)}
+body:has(dialog[open]){overflow:hidden}
+
+@media (max-width:820px){
+  .rooms,.where{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:599px){
+  .gallery{gap:var(--s1)}
+  .rooms dl div{grid-template-columns:minmax(0,1fr);gap:0}
+  .others ul{grid-template-columns:minmax(0,1fr)}
+  .story>p{font-size:var(--t28)}
+}
+/* the button stands on the letters' baseline, not on the line box */
+.cover-title .icon-btn{margin-bottom:calc(var(--d2) * .12)}
+.crumbs a{padding:10px 0}
+.viewer figure{touch-action:pan-y pinch-zoom}
+@media (max-height:479px){
+  .viewer{padding:var(--s1)}
+  .viewer>.icon-btn{position:absolute;top:var(--s1);right:var(--s1);z-index:1;background:var(--white)}
+}

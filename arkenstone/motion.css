@@ -1,0 +1,62 @@
+/* Motion in one place: every state change eases in and out. Loaded last. Scripted parts live in motion.js. */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+
+/* dialogs: open and close, whatever closes them (button, Esc, browser back) */
+dialog{position:fixed;inset:0;z-index:50;flex-direction:column;gap:var(--s2);opacity:0;transition:opacity .3s var(--ease),transform .35s var(--ease),overlay .35s allow-discrete,display .35s allow-discrete}
+.viewer{transform:scale(.985)}
+.plan{transform:translateY(var(--s2))}
+dialog[open]{opacity:1;transform:none}
+dialog:not([open]){pointer-events:none}
+dialog::backdrop{opacity:0;transition:opacity .3s var(--ease),overlay .35s allow-discrete,display .35s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{
+  dialog[open],dialog[open]::backdrop{opacity:0}
+  .viewer[open]{transform:scale(.985)}
+  .plan[open]{transform:translateY(var(--s2))}
+}
+.viewer figure{position:relative}
+.viewer figure .ghost{position:absolute;inset:0;pointer-events:none}
+
+/* toast rises as it appears */
+.toast{translate:-50% var(--s1);transition:opacity .3s var(--ease),translate .4s var(--ease)}
+.toast.on{translate:-50% 0}
+
+/* states that used to snap */
+.foot a{text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .3s}
+@media (hover:hover){.foot a:hover{text-decoration-color:currentColor}}
+.fdr-field{transition:background-color .3s,box-shadow .3s}
+.fdr-label{transition:color .3s}
+.fdr-month td{transition:background-color .25s}
+.pin{transition:opacity .35s var(--ease)}
+.rows li{transition:opacity .35s var(--ease)}
+.rows a{transition:background-color .3s}
+.results{position:relative}
+.results>.ghost{position:absolute;margin:0;pointer-events:none}
+
+@media (prefers-reduced-motion:no-preference){
+  /* between pages: cross-fade where the browser can, a fade-in everywhere */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:fade-out .25s var(--ease) both}
+  ::view-transition-new(root){animation:fade-in .4s var(--ease) both}
+  /* the first screen's blocks, not the sheet: a see-through sheet would show the footer under it (home has its preloader) */
+  .results,.plain main>.finder,.cover,.req{animation:fade-in .45s var(--ease)}
+  .cover-body>*,.intro>*,.req-intro>*,.sent-intro>*,.lost>*,.art-head>*,.art-wide{animation:rise-in 1.2s cubic-bezier(.16,1,.3,1) .15s backwards}
+  :is(.cover-body,.intro,.req-intro,.sent-intro,.lost,.art-head)>:nth-child(2){animation-delay:.29s}
+  :is(.cover-body,.intro,.req-intro,.sent-intro,.lost,.art-head)>:nth-child(3){animation-delay:.43s}
+  .entries,.near,.art-wide,.art-wide+.prose{animation:rise-in 1.2s cubic-bezier(.16,1,.3,1) .45s backwards}
+  .faq,.legal{animation:fade-in 1.2s cubic-bezier(.16,1,.3,1) .45s backwards}
+  .cover-media{animation:zoom-settle 2.2s cubic-bezier(.22,1,.36,1) backwards}
+  body:not(:has(.hero)) .head{animation:fade-in .9s var(--ease) .3s backwards}
+  .burger .ico{animation:ico-in .3s var(--ease)}
+  .plan[open] .plan-sheet>svg,.plan[open] .plan-floors figure{animation:cell-in .6s var(--ease) .1s backwards}
+  .plan[open] .plan-floors figure:nth-child(2){animation-delay:170ms}
+  .plan[open] .plan-floors figure:nth-child(3){animation-delay:240ms}
+  .plan[open] .plan-floors figure:nth-child(4){animation-delay:310ms}
+  .plan[open] .plan-floors figure:nth-child(5){animation-delay:380ms}
+}
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes ico-in{from{opacity:0;rotate:-45deg}}
+@keyframes cell-in{from{opacity:0;translate:0 var(--s1)}}
+@keyframes rise-in{from{opacity:0;translate:0 56px}}
+@keyframes zoom-settle{from{scale:1.15}}

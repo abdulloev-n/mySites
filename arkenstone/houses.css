@@ -1,0 +1,72 @@
+/* Catalogue page. Spacing, type and line-height tokens come from styles.css. */
+.intro-line{display:block}
+main .finder{margin-bottom:var(--s5);min-height:64px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s4);padding-bottom:var(--s2);border-bottom:1px solid var(--hair)}
+.views{display:flex;gap:var(--s1)}
+.bar button,.none-fix button,.taken button{min-height:44px;padding:var(--s1) var(--s3);border:1px solid var(--hair);border-radius:99px;background:transparent;color:var(--olive);font:500 var(--t14)/var(--lh-b) var(--sans);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+@media (hover:hover){.bar button:hover,.none-fix button:hover,.taken button:hover{border-color:var(--olive)}}
+.bar button[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:var(--white)}
+
+.results{padding:0 var(--pad) var(--sec);scroll-margin-top:var(--s7)}
+.count{color:var(--muted);font-size:var(--t14);scroll-margin-top:var(--s7)}
+.homes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--gap)}
+.home a{display:block}
+.home .media{aspect-ratio:4/3;margin-bottom:var(--s2)}
+.home .media img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.home a:hover img{transform:scale(1.05)}}
+.home-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--s2)}
+.home h2{font:400 var(--card)/var(--lh-h) var(--serif);color:var(--olive)}
+.home-price{font-weight:500;white-space:nowrap}
+.home-price span,.home-facts{font-weight:400;color:var(--muted);font-size:var(--t14)}
+
+/* map beside a short index; numbers tie the two together */
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--gap);align-items:start}
+.map{position:relative}
+.map-art{display:block;width:100%;height:auto}
+.map-name{position:absolute;translate:-50% -50%;font:400 var(--t28)/var(--lh-h) var(--serif);color:var(--olive);white-space:nowrap;pointer-events:none;text-shadow:0 0 var(--s1) #f4efe2,0 0 var(--s2) #f4efe2}
+.map-town{font:500 var(--t12)/var(--lh-b) var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.pin{position:absolute;translate:-50% -50%;display:flex;align-items:center}
+.pin b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--olive);color:var(--white);border:2px solid var(--white);font:500 var(--t14)/1 var(--sans);box-shadow:0 var(--s1) var(--s2) rgba(40,24,12,.3);transition:transform .3s}
+.pin span{position:absolute;left:50%;bottom:calc(100% + var(--s1));translate:-50% 0;padding:var(--s1) var(--s2);background:var(--white);color:var(--olive);font:400 var(--t16)/var(--lh-h) var(--serif);white-space:nowrap;box-shadow:0 var(--s1) var(--s3) rgba(40,24,12,.18);opacity:0;pointer-events:none;transition:opacity .25s}
+.pin[data-key="cliff"] span{left:auto;right:0;translate:0}
+.pin.is-on{z-index:2}
+.pin.is-on b{transform:scale(1.2)}
+.pin.is-on span{opacity:1}
+.rows li{border-top:1px solid var(--hair)}
+.rows li:last-child{border-bottom:1px solid var(--hair)}
+.rows a{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:var(--s2);padding:var(--s2) 0;transition:opacity .3s}
+.rows img{grid-row:1/-1;width:96px;height:72px;object-fit:cover}
+.row-name{align-self:end;font:400 var(--t20)/var(--lh-h) var(--serif);color:var(--olive)}
+.row-facts{align-self:start;font-size:var(--t14);color:var(--muted)}
+.rows li.is-on a{background:var(--paper)}
+.pin.is-out,.rows li.is-out{opacity:.35}
+
+.none{padding:var(--s7) var(--s3);text-align:center;background:var(--paper)}
+.none h2{font:400 var(--t28)/var(--lh-h) var(--serif);color:var(--olive);margin-bottom:var(--s3)}
+.none-fix:empty{display:none}
+@media (max-width:599px){.none{padding-block:var(--s5)}.none:not([hidden])+.taken{margin-top:var(--s4)}}
+.none-fix{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1)}
+.taken{margin-top:var(--s7)}
+.taken .label{color:var(--muted);margin-bottom:var(--s2)}
+.taken li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) 0;border-top:1px solid var(--hair)}
+
+/* [hidden] must win over the grid and flex rules above */
+.results [hidden]{display:none}
+
+@media (max-width:1023px){
+  .atlas{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  }
+@media (max-width:599px){
+  .homes{grid-template-columns:minmax(0,1fr);row-gap:var(--s5)}
+  .map{margin-inline:calc(-1 * var(--pad))}
+  .map-name{font-size:var(--t16)}
+  .map-town{display:none}
+  .pin b{width:28px;height:28px}
+  .pin::after{content:'';position:absolute;inset:-6px}
+  .pin span{display:none}
+}
+main .finder{min-height:76px}
+@media (max-width:599px){main .finder{min-height:134px}}

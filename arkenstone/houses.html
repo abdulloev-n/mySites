@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The houses — Arkenstone</title>
+<meta name="description" content="Four stone houses above the sea. Choose dates, guests and a part of the coast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233f2a1d'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="finder.css">
+<link rel="stylesheet" href="houses.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html">Arkenstone</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span><span class="ico ico-close" aria-hidden="true"></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="houses.html" aria-current="page">Houses</a>
+    <a href="coast.html">The coast</a>
+    <a href="journal.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="#dates" class="nav-cta">Check dates</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+
+  <section class="intro">
+    <h1 class="display"><span class="intro-line">The houses</span></h1>
+    <p>Four old houses on one quiet coast.</p>
+  </section>
+
+  <form id="dates" class="finder" data-catalog novalidate></form>
+
+  <section class="results" aria-label="Houses">
+    <div class="bar">
+      <p class="count" role="status">4 houses</p>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="map" aria-pressed="false">Map</button>
+      </div>
+    </div>
+
+    <ul class="homes">
+      <li class="home" data-key="olive" data-sleeps="4" data-price="240" data-min="3">
+        <a href="house.html?h=olive">
+          <div class="media"><img src="img/house-olive.jpg" alt="The Olive House, a low limestone house among olive trees"></div>
+          <div class="home-row"><h2>The Olive House</h2><p class="home-price">€240 <span>a night</span></p></div>
+          <p class="home-facts">The Cove · 4 guests</p>
+        </a>
+      </li>
+      <li class="home" data-key="cliff" data-sleeps="2" data-price="190" data-min="2">
+        <a href="house.html?h=cliff">
+          <div class="media"><img src="img/house-cliff.jpg" alt="The Cliff House, a stone house on a rock above the water"></div>
+          <div class="home-row"><h2>The Cliff House</h2><p class="home-price">€190 <span>a night</span></p></div>
+          <p class="home-facts">The Cape · 2 guests</p>
+        </a>
+      </li>
+      <li class="home" data-key="tower" data-sleeps="6" data-price="310" data-min="4">
+        <a href="house.html?h=tower">
+          <div class="media"><img src="img/house-tower.jpg" alt="The Tower, a square stone tower with a roof terrace"></div>
+          <div class="home-row"><h2>The Tower</h2><p class="home-price">€310 <span>a night</span></p></div>
+          <p class="home-facts">The Hills · 6 guests</p>
+        </a>
+      </li>
+      <li class="home" data-key="farm" data-sleeps="8" data-price="420" data-min="5">
+        <a href="house.html?h=farm">
+          <div class="media"><img src="img/house-farm.jpg" alt="The Long Farm, stone farm buildings around a courtyard"></div>
+          <div class="home-row"><h2>The Long Farm</h2><p class="home-price">€420 <span>a night</span></p></div>
+          <p class="home-facts">The Hills · 8 guests</p>
+        </a>
+      </li>
+    </ul>
+
+    <div class="atlas" hidden>
+      <div class="map">
+      <img class="map-art" src="img/map.jpg" width="1264" height="848" alt="Hand-drawn map of the coast: a cove on the left, a harbour village in the middle, a headland on the right and hills behind">
+      <p class="map-name" style="left:17%;top:65%">The Cove</p>
+      <p class="map-name" style="left:50%;top:9%">The Hills</p>
+      <p class="map-name" style="left:89%;top:80%">The Cape</p>
+      <p class="map-name map-town" style="left:52%;top:55%">Porto Vela</p>
+        <a class="pin" data-key="olive" href="house.html?h=olive" style="left:19.5%;top:45%" aria-label="The Olive House, The Cove, €240 a night"><b>1</b><span>The Olive House</span></a>
+        <a class="pin" data-key="cliff" href="house.html?h=cliff" style="left:82%;top:69%" aria-label="The Cliff House, The Cape, €190 a night"><b>2</b><span>The Cliff House</span></a>
+        <a class="pin" data-key="tower" href="house.html?h=tower" style="left:33%;top:28%" aria-label="The Tower, The Hills, €310 a night"><b>3</b><span>The Tower</span></a>
+        <a class="pin" data-key="farm" href="house.html?h=farm" style="left:66%;top:33%" aria-label="The Long Farm, The Hills, €420 a night"><b>4</b><span>The Long Farm</span></a>
+      </div>
+      <ul class="rows">
+        <li data-key="olive"><a href="house.html?h=olive"><img src="img/house-olive.jpg" alt=""><span class="row-name">1. The Olive House</span><span class="row-facts">The Cove · €240 a night</span></a></li>
+        <li data-key="cliff"><a href="house.html?h=cliff"><img src="img/house-cliff.jpg" alt=""><span class="row-name">2. The Cliff House</span><span class="row-facts">The Cape · €190 a night</span></a></li>
+        <li data-key="tower"><a href="house.html?h=tower"><img src="img/house-tower.jpg" alt=""><span class="row-name">3. The Tower</span><span class="row-facts">The Hills · €310 a night</span></a></li>
+        <li data-key="farm"><a href="house.html?h=farm"><img src="img/house-farm.jpg" alt=""><span class="row-name">4. The Long Farm</span><span class="row-facts">The Hills · €420 a night</span></a></li>
+      </ul>
+    </div>
+
+    <div class="none" hidden>
+      <h2>No house is free for that.</h2>
+      <div class="none-fix"></div>
+    </div>
+
+    <div class="taken" hidden>
+      <p class="label">Not on your days</p>
+      <ul></ul>
+    </div>
+  </section>
+</main>
+
+<div class="foot-spacer" aria-hidden="true"></div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fb-top">
+      <div>
+        <p class="foot-big">Come when<br>the sea is warm.</p>
+        <a class="btn" href="#dates">Check dates</a>
+      </div>
+      <nav aria-label="Houses"><p>Houses</p><a href="house.html?h=olive">The Olive House</a><a href="house.html?h=cliff">The Cliff House</a><a href="house.html?h=tower">The Tower</a><a href="house.html?h=farm">The Long Farm</a></nav>
+      <nav aria-label="Explore"><p>Explore</p><a href="houses.html">All houses</a><a href="coast.html">The coast</a><a href="journal.html">Journal</a><a href="about.html">About us</a><a href="help.html">Questions</a></nav>
+    </div>
+    <div class="fb-mid"><p class="foot-mark">Arkenstone</p><address class="foot-row"><a href="mailto:hello@arkenstonehouses.com">hello@arkenstonehouses.com</a><a href="tel:+447700900412">+44 7700 900412</a></address></div>
+    <div class="foot-base">
+      <p>© 2026 Arkenstone. All rights reserved.</p>
+      <p class="foot-row"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="#main">Back to top <span class="ico ico-up" aria-hidden="true"></span></a></p>
+    </div>
+  </div>
+  <div class="foot-dim" aria-hidden="true"></div>
+</footer>
+
+<p class="toast" role="status"></p>
+
+<script defer src="menu.js"></script>
+<script defer src="data.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="finder.js"></script>
+<script defer src="houses.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

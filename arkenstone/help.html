@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions — Arkenstone</title>
+<meta name="description" content="Arriving, staying, paying and cancelling: short answers, and a way to ask us.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233f2a1d'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="help.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html">Arkenstone</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span><span class="ico ico-close" aria-hidden="true"></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="houses.html">Houses</a>
+    <a href="coast.html">The coast</a>
+    <a href="journal.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="houses.html" class="nav-cta">Check dates</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+
+  <section class="intro">
+    <h1 class="display"><span class="intro-line">Questions</span></h1>
+    <p>Short answers. If yours is not here, ask us.</p>
+  </section>
+
+  <section class="faq" aria-label="Frequent questions">
+      <div class="group"><h2>Arriving</h2>
+        <details><summary>When can we arrive and leave?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Arrive from 16:00, leave by 11:00. If your flight is early or late, tell us and we will try to help.</p></div></details>
+        <details><summary>How do we get the keys?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Your host meets you at the door, shows you the house and hands over the keys.</p></div></details>
+        <details><summary>Do we need a car?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>The airport is 50 minutes away. A car is useful everywhere and needed in the hills.</p></div></details>
+      </div>
+      <div class="group"><h2>Staying</h2>
+        <details><summary>Are children welcome?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. The Tower has narrow stairs, so it is not the house for very small children.</p></div></details>
+        <details><summary>Can we bring a dog?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Write it in your request. The host of that house will tell you before you agree.</p></div></details>
+        <details><summary>Can we hold a party?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>No. The houses have neighbours, and the neighbours are our friends.</p></div></details>
+      </div>
+      <div class="group"><h2>Paying</h2>
+        <details><summary>Do we pay online?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>No. You send a request, the host confirms the days and then tells you how to pay.</p></div></details>
+        <details><summary>Can we cancel?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Free of charge up to 30 days before you arrive. <a href="terms.html#cancel">All terms</a></p></div></details>
+        <details><summary>Is a request a booking?<span class="ico ico-plus" aria-hidden="true"></span></summary><div class="answer"><p>Not yet. The house is yours once the host confirms and you agree.</p></div></details>
+      </div>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title">Ask us</h2>
+    <p class="ask-note">A host answers within a day.</p>
+    <form class="ask-form" novalidate>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required><span class="err"></span></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+      <label class="field wide"><span>Your question</span><textarea name="question" rows="4" required></textarea><span class="err"></span></label>
+      <button type="submit" class="btn">Ask a question</button>
+    </form>
+    <div class="ask-done" role="status" tabindex="-1" hidden></div>
+    <p class="ask-reach"><a href="mailto:hello@arkenstonehouses.com">hello@arkenstonehouses.com</a> <span class="dot" aria-hidden="true">·</span> <a href="tel:+447700900412">+44&nbsp;7700&nbsp;900412</a></p>
+    <p class="ask-note">We use your details only to answer you. <a href="privacy.html">Privacy</a></p>
+    <p class="ask-next"><a class="arrow" href="houses.html">See the houses</a></p>
+  </section>
+</main>
+
+<p class="toast" role="status"></p>
+
+<script defer src="menu.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="help.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* Terms and privacy. Spacing, type and line-height tokens come from styles.css. */
+
+.legal{display:grid;grid-template-columns:minmax(0,240px) minmax(0,640px);justify-content:center;gap:var(--s7);align-items:start;padding:0 var(--pad) var(--sec)}
+.toc{position:sticky;top:var(--s7)}
+.toc .label{margin-bottom:var(--s2);color:var(--muted)}
+.toc a{display:block;padding:var(--s1) 0;font-size:var(--t14);color:var(--olive)}
+@media (hover:hover){.toc a:hover{text-decoration:underline;text-underline-offset:4px}}
+.legal-text section{scroll-margin-top:var(--s7);padding:var(--s5) 0;border-top:1px solid var(--hair)}
+.legal-text section:first-child{padding-top:0;border-top:0}
+.legal-text h2{margin-bottom:var(--s2);font:400 var(--t28)/var(--lh-h) var(--serif);color:var(--olive)}
+.legal-text section p+p{margin-top:var(--s2)}
+.legal-next{display:flex;flex-wrap:wrap;gap:0 var(--s4);padding-top:var(--s3);border-top:1px solid var(--hair);color:var(--olive)}
+
+@media (max-width:820px){
+  .legal{grid-template-columns:minmax(0,640px);gap:var(--s5)}
+  .toc{position:static;padding-bottom:var(--s3);border-bottom:1px solid var(--hair)}
+}
+@media (max-width:599px){
+  }
+.toc a{padding:10px 0}
+.legal-text a.mail{display:inline-block;padding:10px 4px;margin:-10px -4px;text-decoration:underline;text-underline-offset:4px}
+.legal-text section{scroll-margin-top:var(--s5)}
+.legal-text section:first-child{scroll-margin-top:var(--s7)}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* shown for a missing address deeper than the site root: point relative links back at the root
+     (a github.io project site lives one folder down, a domain of its own at "/") */
+  (() => {
+    if (location.protocol === 'file:') return;
+    const parts = location.pathname.split('/');
+    const root = location.hostname.endsWith('.github.io') && parts.length > 2 ? `/${parts[1]}/` : '/';
+    if (location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1) === root) return;
+    const base = document.createElement('base');
+    base.href = root;
+    document.head.append(base);
+    addEventListener('DOMContentLoaded', () => { document.querySelector('.skip').href = `${location.pathname}${location.search}#main`; });
+  })();
+</script>
+<title>Page not found — Arkenstone</title>
+<meta name="description" content="This page is not here. The houses are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233f2a1d'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="finder.css">
+<link rel="stylesheet" href="404.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html">Arkenstone</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span><span class="ico ico-close" aria-hidden="true"></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="houses.html">Houses</a>
+    <a href="coast.html">The coast</a>
+    <a href="journal.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="houses.html" class="nav-cta">Check dates</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+
+  <section class="lost">
+    <h1 class="display">No such page</h1>
+    <p>The link is old or has a typo. The houses are still where we left them.</p>
+    <a class="btn" href="houses.html">See the houses</a>
+  </section>
+
+  <section class="near" aria-label="Three of the houses">
+    <ul>
+      <li><a href="house.html?h=olive"><div class="media"><img src="img/house-olive.jpg" alt="A low limestone house among olive trees"></div><h2>The Olive House</h2><p>The Cove · 4 guests</p></a></li>
+      <li><a href="house.html?h=cliff"><div class="media"><img src="img/house-cliff.jpg" alt="A stone house on a rock above the water"></div><h2>The Cliff House</h2><p>The Cape · 2 guests</p></a></li>
+      <li><a href="house.html?h=tower"><div class="media"><img src="img/house-tower.jpg" alt="A square stone tower with a roof terrace"></div><h2>The Tower</h2><p>The Hills · 6 guests</p></a></li>
+    </ul>
+    <p class="near-more"><a class="arrow" href="index.html">Back to home</a> <a class="arrow" href="help.html">Ask us</a></p>
+  </section>
+</main>
+
+<p class="toast" role="status"></p>
+
+<script defer src="menu.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

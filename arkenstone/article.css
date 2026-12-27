@@ -1,0 +1,35 @@
+/* A story. Spacing, type and line-height tokens come from styles.css. */
+.art-head h1{max-width:16em;margin:var(--s2) auto 0;font:400 var(--d3)/var(--lh-h) var(--serif);text-wrap:balance}
+.art-head h1+p{margin-top:var(--s3);color:var(--muted)}
+.crumbs{font-size:var(--t14)}
+.crumbs a{display:inline-block;padding:var(--s1) 0;text-decoration:underline;text-underline-offset:4px}
+
+.art-wide{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+.art-wide .media{aspect-ratio:16/9}
+.prose{max-width:calc(640px + var(--pad) * 2);margin-inline:auto;padding:var(--s7) var(--pad) 0;font-size:18px}
+.prose p+p{margin-top:var(--s3)}
+.art-inset{max-width:calc(880px + var(--pad) * 2);margin-inline:auto;padding:var(--s7) var(--pad) 0;text-align:center}
+.art-inset .media{aspect-ratio:3/2}
+.art-inset figcaption{margin-top:var(--s2);font-size:var(--t14);color:var(--muted)}
+
+.mentioned{max-width:calc(640px + var(--pad) * 2);margin-inline:auto;padding:var(--sec) var(--pad);text-align:center;color:var(--olive)}
+.mentioned .label{margin-bottom:var(--s3);color:var(--muted)}
+.mentioned a{display:block}
+.mentioned .media{aspect-ratio:4/3;margin-bottom:var(--s2)}
+.mentioned h3,.more h3{font:400 var(--card)/var(--lh-h) var(--serif);text-wrap:balance}
+.mentioned a p{font-size:var(--t14);color:var(--muted)}
+
+.more{max-width:1200px;margin-inline:auto;padding:0 var(--pad) var(--sec);text-align:center;color:var(--olive)}
+.more h2{margin-bottom:var(--s5);font:400 var(--d3)/var(--lh-h) var(--serif)}
+.more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.more a{display:block}
+.more .media{aspect-ratio:4/3;margin-bottom:var(--s2)}
+
+@media (max-width:599px){
+  .art-wide .media{aspect-ratio:4/3}
+  .prose{padding-top:var(--s5);font-size:var(--t16)}
+  .art-inset{padding-top:var(--s5)}
+  .more ul{grid-template-columns:minmax(0,1fr)}
+}
+.crumbs a{padding:10px 4px;margin:0 -4px}
+.prose p{text-wrap:wrap}

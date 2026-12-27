@@ -1,0 +1,36 @@
+/* One place on the coast. The cover comes from coast.css. */
+.crumbs{margin-bottom:var(--s2);font-size:var(--t14)}
+.cover-body p.crumbs{margin-top:0;font:400 var(--t14)/var(--lh-b) var(--sans)}
+.crumbs a{display:inline-block;padding:var(--s1) 0;text-decoration:underline;text-underline-offset:4px}
+
+.mood{padding:var(--sec) var(--pad);text-align:center;color:var(--olive)}
+.mood p{max-width:22em;margin-inline:auto;font:400 var(--d3)/var(--lh-h) var(--serif)}
+
+.here,.around,.story-link,.elsewhere{max-width:1200px;margin-inline:auto;padding:0 var(--pad) var(--sec)}
+.here h2,.around h2,.elsewhere h2{margin-bottom:var(--s5);text-align:center;font:400 var(--d3)/var(--lh-h) var(--serif);color:var(--olive)}
+.here ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+.here li{flex:0 1 calc((100% - var(--gap)) / 2);text-align:center}
+.here a,.elsewhere a,.story-link a{display:block;color:var(--olive)}
+.here .media,.elsewhere .media{aspect-ratio:4/3;margin-bottom:var(--s2)}
+.here h3,.elsewhere h3{font:400 var(--card)/var(--lh-h) var(--serif)}
+.here li p{font-size:var(--t14);color:var(--muted)}
+
+.near-rows{max-width:720px;margin-inline:auto}
+.near-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair)}
+.near-rows li span:first-child{font:400 var(--t20)/var(--lh-b) var(--serif);color:var(--olive)}
+.near-rows li span:last-child{flex:none;font-size:var(--t14);color:var(--muted)}
+
+.story-link a{text-align:center}
+.story-link .media{aspect-ratio:21/9;margin-bottom:var(--s3)}
+.story-link .label{color:var(--muted)}
+.story-link h2{max-width:22em;margin:var(--s1) auto 0;font:400 var(--card)/var(--lh-h) var(--serif)}
+
+.elsewhere ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);text-align:center}
+
+@media (max-width:599px){
+  .here li{flex-basis:100%}
+  .story-link .media{aspect-ratio:4/3}
+  .mood p{font-size:var(--t28)}
+  .near-rows li{flex-direction:column;gap:0}
+}
+.crumbs a{padding:10px 0}

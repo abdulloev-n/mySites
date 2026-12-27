@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')
+  /* the arch is built once per visit; coming back to the home page gets a short fade */
+  try { if (sessionStorage.getItem('arch')) document.documentElement.classList.add('seen'); sessionStorage.setItem('arch', '1'); } catch { /* storage off */ }</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkenstone — stone houses by the sea</title>
+<meta name="description" content="Four old stone houses above the sea, kept for long, slow stays.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233f2a1d'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="finder.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="preload" aria-hidden="true">
+  <div class="pre-stage">
+    <div class="pre-door"></div>
+    <svg viewBox="0 0 240 320"><path class="sun" d="M98 236a22 22 0 0 1 44 0"/><path class="sea" pathLength="1" d="M60 236H180"/><path class="wave" pathLength="1" d="M82 250q9-5 18 0t18 0t18 0t18 0"/><path class="wave w2" pathLength="1" d="M96 263q8-4 16 0t16 0t16 0"/><rect class="st a" style="--d:0.05s" x="18" y="258" width="42" height="36"/><rect class="st b" style="--d:0.05s" x="180" y="258" width="42" height="36"/><rect class="st c" style="--d:0.14s" x="24" y="222" width="36" height="36"/><rect class="st a" style="--d:0.14s" x="180" y="222" width="36" height="36"/><rect class="st c" style="--d:0.23s" x="18" y="186" width="42" height="36"/><rect class="st b" style="--d:0.23s" x="180" y="186" width="42" height="36"/><rect class="st a" style="--d:0.32s" x="24" y="150" width="36" height="36"/><rect class="st b" style="--d:0.32s" x="180" y="150" width="36" height="36"/><path class="st a" style="--d:0.42s" d="M24.0 150.0A96 96 0 0 1 29.8 117.2L63.6 129.5A60 60 0 0 0 60.0 150.0Z"/><path class="st c" style="--d:0.42s" d="M210.2 117.2A96 96 0 0 1 216.0 150.0L180.0 150.0A60 60 0 0 0 176.4 129.5Z"/><path class="st b" style="--d:0.51s" d="M29.8 117.2A96 96 0 0 1 46.5 88.3L74.0 111.4A60 60 0 0 0 63.6 129.5Z"/><path class="st a" style="--d:0.51s" d="M193.5 88.3A96 96 0 0 1 210.2 117.2L176.4 129.5A60 60 0 0 0 166.0 111.4Z"/><path class="st b" style="--d:0.60s" d="M46.5 88.3A96 96 0 0 1 72.0 66.9L90.0 98.0A60 60 0 0 0 74.0 111.4Z"/><path class="st a" style="--d:0.60s" d="M168.0 66.9A96 96 0 0 1 193.5 88.3L166.0 111.4A60 60 0 0 0 150.0 98.0Z"/><path class="st b" style="--d:0.69s" d="M72.0 66.9A96 96 0 0 1 103.3 55.5L109.6 90.9A60 60 0 0 0 90.0 98.0Z"/><path class="st c" style="--d:0.69s" d="M136.7 55.5A96 96 0 0 1 168.0 66.9L150.0 98.0A60 60 0 0 0 130.4 90.9Z"/><path class="key" d="M101.2 43.6A108 108 0 0 1 138.8 43.6L129.7 94.9A56 56 0 0 0 110.3 94.9Z"/></svg>
+    <span class="pre-name"><i style="--d:0.70s">A</i><i style="--d:0.75s">r</i><i style="--d:0.80s">k</i><i style="--d:0.85s">e</i><i style="--d:0.90s">n</i><i style="--d:0.95s">s</i><i style="--d:1.00s">t</i><i style="--d:1.05s">o</i><i style="--d:1.10s">n</i><i style="--d:1.15s">e</i></span>
+  </div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html">Arkenstone</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span><span class="ico ico-close" aria-hidden="true"></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="houses.html">Houses</a>
+    <a href="coast.html">The coast</a>
+    <a href="journal.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="#dates" class="nav-cta">Check dates</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-clip"><div class="media hero-media" data-video="video/hero.mp4"><img src="img/hero.jpg" alt="An old limestone house above the sea at dusk" fetchpriority="high"></div></div>
+    <div class="hero-body">
+      <div class="hero-group">
+      <h1 id="hero-title" class="display">
+        <span class="line"><span>Stone &amp;</span></span>
+        <span class="line line-2"><span>slow tide</span></span>
+      </h1>
+      <div class="hero-note">
+        <p>Four old limestone houses above the sea.<br>Kept by the families who live next door.</p>
+        <a class="arrow" href="#houses">See the houses</a>
+      </div>
+      </div>
+    </div>
+    <form id="dates" class="finder" novalidate></form>
+  </section>
+
+  <section class="statement">
+    <p data-words>Thick walls, open doors and nothing on the schedule. We look after a few houses on one quiet coast, so that a week there feels longer than a week.</p>
+  </section>
+
+  <section id="houses" class="houses" aria-labelledby="houses-title">
+    <h2 id="houses-title" class="label houses-label">The houses</h2>
+    <div class="track-wrap">
+      <ul class="track">
+        <li class="card card-a">
+          <a href="house.html?h=olive">
+            <div class="media"><img src="img/house-olive.jpg" alt="The Olive House, a low limestone house among olive trees" loading="lazy"><span class="tag">The Cove</span></div>
+            <h3>The Olive House</h3>
+            <p>Sleeps 4 · pool · from €240 a night</p>
+          </a>
+        </li>
+        <li class="card card-b">
+          <a href="house.html?h=cliff">
+            <div class="media"><img src="img/house-cliff.jpg" alt="The Cliff House, a stone house on a rock above the water" loading="lazy"><span class="tag">The Cape</span></div>
+            <h3>The Cliff House</h3>
+            <p>Sleeps 2 · sea steps · from €190 a night</p>
+          </a>
+        </li>
+        <li class="card card-c">
+          <a href="house.html?h=tower">
+            <div class="media"><img src="img/house-tower.jpg" alt="The Tower, a square stone tower with a roof terrace" loading="lazy"><span class="tag">The Hills</span></div>
+            <h3>The Tower</h3>
+            <p>Sleeps 6 · roof terrace · from €310 a night</p>
+          </a>
+        </li>
+        <li class="card card-d">
+          <a href="house.html?h=farm">
+            <div class="media"><img src="img/house-farm.jpg" alt="The Long Farm, stone farm buildings around a courtyard" loading="lazy"><span class="tag">The Hills</span></div>
+            <h3>The Long Farm</h3>
+            <p>Sleeps 8 · courtyard · from €420 a night</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="houses-more"><a class="arrow" href="houses.html">All houses</a></p>
+  </section>
+
+  <section id="coast" class="coast" aria-labelledby="coast-title">
+    <h2 id="coast-title" class="label coast-label">The coast</h2>
+    <ul class="places">
+      <li class="place is-on">
+        <a href="place.html?p=cove">
+          <div class="media"><img src="img/coast-cove.jpg" alt="Clear water in a small rocky cove" loading="lazy"></div>
+          <span class="place-name">The Cove</span>
+          <span class="place-note">Swim before breakfast</span>
+        </a>
+      </li>
+      <li class="place">
+        <a href="place.html?p=hills">
+          <div class="media"><img src="img/coast-hills.jpg" alt="Olive terraces on the hills above the sea" loading="lazy"></div>
+          <span class="place-name">The Hills</span>
+          <span class="place-note">Shade, bells and long lunches</span>
+        </a>
+      </li>
+      <li class="place">
+        <a href="place.html?p=cape">
+          <div class="media"><img src="img/coast-cape.jpg" alt="Cliffs of the cape in evening light" loading="lazy"></div>
+          <span class="place-name">The Cape</span>
+          <span class="place-note">The last light on the coast</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="stay" aria-labelledby="stay-title">
+    <h2 id="stay-title" class="stay-title"><span class="ln">A stay here keeps</span> <em class="ln">its own time.</em></h2>
+    <div class="stay-grid">
+      <div class="media px stay-main"><img src="img/stay-terrace.jpg" alt="Breakfast laid on a stone terrace facing the sea" loading="lazy"></div>
+      <div class="stay-side">
+        <div class="stay-copy">
+          <ol class="times">
+            <li>
+              <i class="rule" aria-hidden="true"></i>
+              <p class="time">16:00</p>
+              <div><h3>You arrive</h3><p>Open shutters, bread, oil and a cold bottle waiting.</p></div>
+            </li>
+            <li>
+              <i class="rule" aria-hidden="true"></i>
+              <p class="time">Any day</p>
+              <div><h3>Your host</h3><p>Lives nearby and knows which cove is calm today.</p></div>
+            </li>
+            <li>
+              <i class="rule" aria-hidden="true"></i>
+              <p class="time">11:00</p>
+              <div><h3>You leave</h3><p>Usually later than you planned to.</p></div>
+            </li>
+          </ol>
+          <a class="arrow" href="houses.html">Find your house</a>
+        </div>
+        <div class="media px stay-detail"><img src="img/stay-detail.jpg" alt="Close view of limestone and oak inside a house" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="media band-media"><img src="img/band-wall.jpg" alt="An arched wooden door in an old stone wall" loading="lazy"></div>
+    <div class="band-body">
+      <p class="label">How we choose</p>
+      <h2 id="band-title" class="display"><span>Built by hand,</span> <span>kept by people</span></h2>
+      <div class="band-note">
+        <p>Old walls, a view of water and a neighbour who holds the key. If one is missing, we pass.</p>
+        <a class="arrow" href="about.html">About us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" class="journal" aria-labelledby="journal-title">
+    <div class="posts">
+      <a class="post post-l" href="article.html?a=market">
+          <div class="media px"><img src="img/journal-market.jpg" alt="Fruit crates at a morning market" loading="lazy"></div>
+          <h3>A market morning, from the first crate to the last fig</h3>
+        </a>
+      <div class="posts-side">
+        <h2 id="journal-title" class="label">Journal</h2>
+        <a class="post" href="article.html?a=plaster">
+          <div class="media px"><img src="img/journal-plaster.jpg" alt="Hand-applied lime plaster on a wall" loading="lazy"></div>
+          <h3>Why the walls stay cool in August</h3>
+        </a>
+        <a class="post" href="article.html?a=path">
+          <div class="media px"><img src="img/journal-path.jpg" alt="A narrow path along the coast" loading="lazy"></div>
+          <h3>The path between the Cove and the Cape</h3>
+        </a>
+        <a class="arrow" href="journal.html">All stories</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="media final-media" data-video="video/final.mp4"><img src="img/final-sea.jpg" alt="Olive branches against a whitewashed wall" loading="lazy"></div>
+    <div class="final-body">
+      <p class="label">Your week</p>
+      <h2 id="final-title">Choose the dates. We will tell you which house is waiting.</h2>
+      <p>Send a request and a host replies within a day. Nothing to pay online.</p>
+      <a class="btn" href="#dates">Check dates</a>
+    </div>
+  </section>
+</main>
+
+<div class="foot-spacer" aria-hidden="true"></div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fb-top">
+      <div>
+        <p class="foot-big">Come when<br>the sea is warm.</p>
+        <a class="btn" href="#dates">Check dates</a>
+      </div>
+      <nav aria-label="Houses"><p>Houses</p><a href="house.html?h=olive">The Olive House</a><a href="house.html?h=cliff">The Cliff House</a><a href="house.html?h=tower">The Tower</a><a href="house.html?h=farm">The Long Farm</a></nav>
+      <nav aria-label="Explore"><p>Explore</p><a href="houses.html">All houses</a><a href="coast.html">The coast</a><a href="journal.html">Journal</a><a href="about.html">About us</a><a href="help.html">Questions</a></nav>
+    </div>
+    <div class="fb-mid"><p class="foot-mark">Arkenstone</p><address class="foot-row"><a href="mailto:hello@arkenstonehouses.com">hello@arkenstonehouses.com</a><a href="tel:+447700900412">+44 7700 900412</a></address></div>
+    <div class="foot-base">
+      <p>© 2026 Arkenstone. All rights reserved.</p>
+      <p class="foot-row"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="#main">Back to top <span class="ico ico-up" aria-hidden="true"></span></a></p>
+    </div>
+  </div>
+  <div class="foot-dim" aria-hidden="true"></div>
+</footer>
+
+<p class="toast" role="status"></p>
+
+<script defer src="menu.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="finder.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

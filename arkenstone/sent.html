@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request sent — Arkenstone</title>
+<meta name="description" content="What happens after your request, and how to get to the house.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233f2a1d'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="finder.css">
+<link rel="stylesheet" href="sent.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html">Arkenstone</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span><span class="ico ico-close" aria-hidden="true"></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="houses.html">Houses</a>
+    <a href="coast.html">The coast</a>
+    <a href="journal.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="houses.html" class="nav-cta">Check dates</a>
+  </nav>
+</header>
+
+<main id="main" class="sheet">
+
+  <section class="sent-intro">
+    <h1 class="display" data-title>Request sent</h1>
+    <p data-lead>A host answers within a day.</p>
+  </section>
+
+  <div data-asked>
+    <section class="recap" aria-label="What you asked for">
+      <div class="media"><img data-img alt=""></div>
+      <div>
+        <h2 data-house></h2>
+        <dl>
+          <div><dt>Arrive</dt><dd data-from></dd></div>
+          <div><dt>Leave</dt><dd data-to></dd></div>
+          <div><dt>Guests</dt><dd data-guests></dd></div>
+          <div class="total"><dt data-nights></dt><dd data-total></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">What happens next</h2>
+      <ol>
+        <li><h3>Within a day</h3><p>Your host writes to say the days are yours, or offers the nearest free ones.</p></li>
+        <li><h3>Once you agree</h3><p>You get the way to pay. Cancellation is free up to 30 days before.</p></li>
+        <li><h3>A week before</h3><p>Directions and your host's number arrive. Keys are handed over at the door.</p></li>
+      </ol>
+    </section>
+
+    <section class="way" aria-labelledby="way-title">
+      <div class="way-map">
+        <img src="img/map.jpg" width="1264" height="848" alt="Hand-drawn map of the coast with your house marked" loading="lazy">
+        <span class="way-pin" data-pin></span>
+      </div>
+      <div>
+        <h2 id="way-title">Getting there</h2>
+        <p data-way></p>
+        <a class="arrow" href="place.html" data-place-link>About this part of the coast</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="reads" aria-labelledby="reads-title">
+    <h2 id="reads-title">While you wait</h2>
+    <ul>
+        <li><a href="article.html?a=market"><div class="media"><img src="img/journal-market.jpg" alt="Fruit crates at a morning market" loading="lazy"></div><h3>A market morning, from the first crate to the last fig</h3></a></li>
+        <li><a href="article.html?a=plaster"><div class="media"><img src="img/journal-plaster.jpg" alt="Hand-applied lime plaster on a wall" loading="lazy"></div><h3>Why the walls stay cool in August</h3></a></li>
+        <li><a href="article.html?a=path"><div class="media"><img src="img/journal-path.jpg" alt="A narrow path along the coast" loading="lazy"></div><h3>The path between the Cove and the Cape</h3></a></li>
+    </ul>
+    <p class="reads-more"><a class="arrow" href="journal.html">All stories</a> <a class="arrow" href="index.html">Back to home</a></p>
+  </section>
+</main>
+
+<p class="toast" role="status"></p>
+
+<script defer src="menu.js"></script>
+<script defer src="data.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="sent.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Journal. Spacing, type and line-height tokens come from styles.css. */
+.intro-line{display:block}
+
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7) var(--gap);max-width:1200px;margin-inline:auto;padding:0 var(--pad) var(--sec);text-align:center;color:var(--olive)}
+.entry{display:block}
+.lead{grid-column:1/-1}
+.entry .media{aspect-ratio:4/3;margin-bottom:var(--s3)}
+.lead .media{aspect-ratio:16/9}
+.entry .label{color:var(--muted)}
+.entry h2{max-width:20em;margin:var(--s1) auto 0;font:400 var(--card)/var(--lh-h) var(--serif);text-wrap:balance}
+.lead h2{font-size:var(--d3)}
+.entry h2+p{margin-top:var(--s2);color:var(--muted)}
+.entry .media img{transition:scale .6s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){.entry:hover .media img{scale:1.03}}
+
+@media (max-width:820px){
+  .entries{grid-template-columns:minmax(0,1fr);row-gap:var(--s6)}
+}
+@media (max-width:599px){
+    .lead .media{aspect-ratio:4/3}
+  .lead h2{font-size:var(--t28)}
+}
