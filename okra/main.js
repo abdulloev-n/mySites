@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { M, lineMat, keys, paint, buildBoard, buildSwitch, buildCable } from './model.js';
-import * as sfx from './sound.js';
+import { M, lineMat, keys, paint, buildBoard, buildSwitch, buildCable } from './model.js?v=7';
+import * as sfx from './sound.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -193,9 +193,9 @@ const STORY = {
 // turn: rotation of the board; fit: how many world units the screen width shows;
 // shift: how far the picture moves up (negative: down), as a share of the screen height
 const PHONE = {
-  hero: [1.3, 10.6, 0.01], layers: [0.3, 16, -0.12], keycaps: [1.05, 13.5, 0.03], switch: [0, 6.6, 0.07], travel: [0, 6.6, 0.07],
-  sound: [1.3, 11, 0], xray: [1.05, 13, 0.02], board: [1.2, 12.8, 0.04], build: [1.1, 13, 0], night: [1.25, 11.5, 0.03],
-  finish: [1.3, 11, 0], type: [1.3, 11.5, -0.24], flat: [0, 20, -0.06], outro: [1.2, 13, 0.1],
+  hero: [1.38, 11.4, -0.035], layers: [0.3, 15.5, -0.12], keycaps: [1.2, 12, 0.02], switch: [0, 6, 0.07], travel: [0, 6, 0.07],
+  sound: [1.38, 11, -0.01], xray: [1.2, 12.5, 0.01], board: [1.38, 11.2, 0.03], build: [1.33, 12.2, -0.04], night: [1.36, 11, 0.02],
+  finish: [1.38, 11.4, 0], type: [1.38, 12.6, -0.22], flat: [0, 19.5, -0.06], outro: [1.33, 12, 0.1],
 };
 for (const [id, [turn, fit, shift]] of Object.entries(PHONE)) STORY[id] = STORY[id].map((state) => ({ ...state, turn, fit, shift }));
 // on a phone the laid out parts stand in one column
@@ -243,6 +243,7 @@ let aspect = 1;
 const narrow = () => aspect < 0.9;
 const farness = () => Math.max(1, 1.45 / aspect);
 // how much further than designed the camera stands: on phones it is set by what must fit the width
+const lifted = (s, cam, at) => (narrow() ? [cam[0], at[1] + (cam[1] - at[1]) * (1 + 0.45 * clamp(s.turn, 0, 1)), cam[2]] : cam);
 const reach = (s, cam, at) => (narrow() ? s.fit / (2 * Math.hypot(...cam.map((v, i) => v - at[i])) * Math.tan(THREE.MathUtils.degToRad(14)) * aspect) : farness());
 
 // where each layer lands when everything is laid out side by side
@@ -255,7 +256,8 @@ function apply(time) {
   scene.background.copy(s.color);
   scene.fog.color.copy(s.color);
   // narrow screens stand further back, so the fog has to move with them
-  const away = reach(s, s.cam, s.at);
+  const eyeAt = lifted(s, s.cam, s.at);
+  const away = reach(s, eyeAt, s.at);
   scene.fog.near = 80 * away;
   scene.fog.far = 150 * away;
   room.material.color.copy(s.color);
@@ -355,7 +357,7 @@ function apply(time) {
 
   // camera; the view offset slides the subject on screen without changing perspective
   at.set(...s.at);
-  camera.position.set(...s.cam).sub(at).multiplyScalar(away).add(at);
+  camera.position.set(...eyeAt).sub(at).multiplyScalar(away).add(at);
   board.rotation.y = narrow() ? s.turn : 0;
   camera.lookAt(at);
   const w = canvas.clientWidth;
@@ -372,7 +374,8 @@ function apply(time) {
 function placeTitle() {
   const eye = new THREE.PerspectiveCamera(28, aspect, 0.1, 300);
   const target = new THREE.Vector3(...BASE.at);
-  eye.position.set(...BASE.cam).sub(target).multiplyScalar(reach(STORY.hero[0], BASE.cam, BASE.at)).add(target);
+  const from = lifted(STORY.hero[0], BASE.cam, BASE.at);
+  eye.position.set(...from).sub(target).multiplyScalar(reach(STORY.hero[0], from, BASE.at)).add(target);
   eye.lookAt(target);
   eye.updateMatrixWorld();
   const dist = eye.position.distanceTo(target) + 5;
@@ -577,7 +580,7 @@ let exploring = false;
 // the camera flies to a view along an arc around the board, never through it
 let flight = null;
 function look(name, instant = false) {
-  const far = narrow() ? 1.65 : farness();
+  const far = narrow() ? 1.4 : farness();
   controls.target.set(0, 0.6, 0);
   controls.minDistance = 14 * far;
   controls.maxDistance = 45 * far;
