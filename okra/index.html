@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCHRE 65 — the anatomy of a keystroke</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241c12'/%3E%3Crect x='6' y='9' width='11' height='13' rx='4.5' fill='none' stroke='%23f6f1e6' stroke-width='4'/%3E%3Crect x='20' y='20' width='8' height='4' fill='%23e0503c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <svg class="wordmark draw" viewBox="0 0 120 36" ><g fill="none" stroke="currentColor" stroke-width="6"><rect x="3" pathLength="1" y="17" width="14" height="14" rx="5.5"/><path pathLength="1" d="M40 19.5C38.5 17.8 37 17 34 17H32C28.5 17 26 19.5 26 23V25C26 28.5 28.5 31 32 31H34C37 31 38.5 30.2 40 28.5"/><path pathLength="1" d="M47 4V34M47 23C47 19.5 49.5 17 53 17H55C58.5 17 61 19.5 61 23V34"/><path pathLength="1" d="M69 14V34M69 24C69 19.5 72 17 76 17H79"/><path pathLength="1" d="M85 24H99V23C99 19.5 96.5 17 93 17H91C87.5 17 85 19.5 85 23V25C85 28.5 87.5 31 91 31H94C96 31 97.5 30.5 98.5 29.5"/></g><rect class="cursor" x="106" y="28" width="13" height="6"/></svg>
+  <p class="load-note">Assembling 68 keys</p>
+  <p class="load-count">0</p>
+  <i class="load-bar"></i>
+</div>
+<script>
+// counts on its own, so it moves while the 3D modules are still downloading
+(() => {
+  const loader = document.getElementById('loader');
+  const start = performance.now();
+  let shown = 0;
+  const timer = setInterval(() => {
+    const ready = document.body.classList.contains('ready');
+    const goal = Math.min((performance.now() - start) / 2000, ready ? 1 : 0.92) * 100;
+    shown = Math.min(goal, shown + 2.5);
+    loader.style.setProperty('--p', shown / 100);
+    loader.querySelector('.load-count').textContent = Math.floor(shown);
+    if (shown < 100) return;
+    clearInterval(timer);
+    setTimeout(() => loader.classList.add('done'), 250);
+  }, 30);
+})();
+</script>
+<canvas id="scene" aria-label="3D keyboard that comes apart and goes back together as you scroll"></canvas>
+<header>
+  <a class="logo" href="#hero"><svg class="wordmark" viewBox="0 0 120 36" role="img" aria-label="ochre"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="3" y="17" width="14" height="14" rx="5.5"/><path d="M40 19.5C38.5 17.8 37 17 34 17H32C28.5 17 26 19.5 26 23V25C26 28.5 28.5 31 32 31H34C37 31 38.5 30.2 40 28.5"/><path d="M47 4V34M47 23C47 19.5 49.5 17 53 17H55C58.5 17 61 19.5 61 23V34"/><path d="M69 14V34M69 24C69 19.5 72 17 76 17H79"/><path d="M85 24H99V23C99 19.5 96.5 17 93 17H91C87.5 17 85 19.5 85 23V25C85 28.5 87.5 31 91 31H94C96 31 97.5 30.5 98.5 29.5"/></g><rect class="cursor" x="106" y="28" width="13" height="6"/></svg></a>
+  <nav aria-label="Sections"><a href="#layers">Anatomy</a><a href="#switch">Switch</a><a href="#sound">Sound</a><a href="#build">Build</a><a href="#finish">Finish</a></nav>
+  <div id="tools" role="group" aria-label="Keyboard controls">
+    <button id="mute" type="button" aria-pressed="true">Sound on</button>
+    <button id="explore" type="button">Touch it · 360°</button>
+  </div>
+  <i id="bar"></i>
+</header>
+<p id="page" aria-hidden="true"><span id="count">01</span> / 14</p>
+<div id="views" hidden><button type="button" data-view="front">Top</button><button type="button" data-view="back">Back</button><button type="button" data-view="under">Underside</button></div>
+
+<div class="tag layer" data-scene="layers" data-layer="caps" data-at="8,1.5,0"><b>Keycaps</b><span>What your fingers touch</span></div>
+<div class="tag layer" data-scene="layers" data-layer="switches" data-at="8,0.9,0"><b>Switches</b><span>68, swap without solder</span></div>
+<div class="tag layer" data-scene="layers" data-layer="plate" data-at="8.1,0.66,0"><b>Plate</b><span>Holds every switch steady</span></div>
+<div class="tag layer" data-scene="layers" data-layer="pcb" data-at="8.1,0.36,0"><b>Circuit board</b><span>Reads each press</span></div>
+<div class="tag layer" data-scene="layers" data-layer="case" data-at="8.3,0.4,0"><b>Case</b><span>Weight and a deeper sound</span></div>
+<div class="tag letter" data-scene="xray" data-layer="case" data-at="0,-0.1,4.4">A</div>
+<div class="tag letter" data-scene="xray" data-layer="case" data-at="9.9,-0.1,0">B</div>
+<div class="tag letter" data-scene="xray" data-layer="case" data-at="-9.9,0.75,2.85">C</div>
+
+<main>
+  <section id="hero"><div class="pin">
+    <p class="lead">A 65% mechanical keyboard, warm as afternoon light. Scroll to take it apart.</p>
+    <p class="meta">68 keys<br>Five layers<br>Hot-swap</p>
+    <h1 class="sr">OCHRE 65: the anatomy of a keystroke</h1>
+  </div></section>
+
+  <section id="layers" style="--len:420vh"><div class="pin">
+    <div class="side"><h2>Five<br>layers</h2><p>Keep scrolling to read them, top to bottom.</p></div>
+    <p class="meta">Chapter one<br>Anatomy</p>
+  </div></section>
+
+  <section id="keycaps" style="--len:220vh"><div class="pin">
+    <p class="lead">Every row has its own height and tilt, so your hand travels less to reach it.</p>
+    <p class="meta">Chapter two<br>Profile</p>
+    <p class="giant">1.5<small>mm walls</small></p>
+    <h2>Keycaps</h2>
+  </div></section>
+
+  <section id="switch" style="--len:240vh"><div class="pin">
+    <div class="copy"><h2>Five parts,<br>one click</h2>
+      <ol class="list"><li><b>Keycap</b><span>what you touch</span></li><li><b>Top housing</b><span>keeps the stem straight</span></li><li><b>Stem</b><span>sets the character</span></li><li><b>Spring</b><span>sets the weight</span></li><li><b>Base</b><span>meets the board</span></li></ol>
+    </div>
+    <p class="meta">Chapter three<br>The switch</p>
+  </div></section>
+
+  <section id="travel" style="--len:300vh"><div class="pin">
+    <p class="lead">Keep scrolling to press it. The key registers halfway down, before it hits the floor.</p>
+    <p class="meta">Chapter four<br>Travel</p>
+    <p class="giant"><span id="mm">0.0</span><small>mm</small></p>
+    <figure class="curve">
+      <figcaption><b>Press force</b><span id="actuation">Key registers at 2 mm</span></figcaption>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Force rises with travel, with a small bump just before the key registers at 2 millimetres">
+        <clipPath id="cp"><rect id="clip" x="0" y="0" width="24" height="200"/></clipPath>
+        <path class="grid" d="M24 40H304M24 80H304M24 120H304M24 170H304"/>
+        <path class="area" clip-path="url(#cp)" d="M24 150L118 132C138 126 142 74 156 76C168 78 170 124 182 126L304 98V170H24Z"/>
+        <path class="mid" d="M164 36V170"/>
+        <path id="force" class="force" d="M24 150L118 132C138 126 142 74 156 76C168 78 170 124 182 126L304 98"/>
+        <circle id="dot" cx="24" cy="150" r="7"/>
+        <g class="ticks"><text x="24" y="190">0</text><text x="94" y="190">1</text><text x="164" y="190">2</text><text x="234" y="190">3</text><text x="296" y="190">4 mm</text></g>
+      </svg>
+    </figure>
+  </div></section>
+
+  <section id="sound"><div class="pin">
+    <div class="head"><h2>Hear your switch</h2><p>Tactile switches. Type on your own keyboard or click the keys, and watch the sound.</p></div>
+    <p class="meta">Chapter five<br>Sound lab</p>
+    <canvas id="wave" width="1400" height="120" aria-hidden="true"></canvas>
+  </div></section>
+
+  <section id="xray" style="--len:240vh"><div class="pin">
+    <div class="head"><h2>Inside out</h2><p>Plate and board float on gaskets, so no hard edge carries noise.</p></div>
+    <p class="meta">Chapter six<br>Drawing 65-01</p>
+    <dl class="specs">
+      <div><dt><i>A</i>Width</dt><dd>319<small>mm</small></dd></div>
+      <div><dt><i>B</i>Depth</dt><dd>114<small>mm</small></dd></div>
+      <div><dt><i>C</i>Height</dt><dd>38<small>mm</small></dd></div>
+    </dl>
+  </div></section>
+
+  <section id="board" style="--len:340vh"><div class="pin">
+    <p class="lead">Keep scrolling to fill the board. Each socket has its own light; press any key and watch it ripple.</p>
+    <p class="meta">Chapter seven<br>Circuit</p>
+    <p class="giant">1000<small>Hz polling</small></p>
+  </div></section>
+
+  <section id="build" style="--len:520vh"><div class="pin">
+    <div class="titles">
+      <h3>Seat the<br>switches</h3><h3>Press on<br>the caps</h3><h3>Plug<br>it in</h3><h3>Start<br>typing</h3>
+    </div>
+    <ol id="steps"><li><i>01</i>Switches</li><li><i>02</i>Keycaps</li><li><i>03</i>Cable</li><li><i>04</i>Type</li></ol>
+    <p class="meta">Chapter eight<br>Build it<br>No solder</p>
+  </div></section>
+
+  <section id="night" style="--len:220vh"><div class="pin">
+    <p class="lead">Lights off. The room goes dark and the board lights the desk.</p>
+    <p class="meta">Chapter nine<br>After dark</p>
+    <h2>Night shift</h2>
+  </div></section>
+
+  <section id="finish"><div class="pin">
+    <p class="lead">Three finishes. The room changes with the keyboard.</p>
+    <p class="meta">Chapter ten<br>Finish</p>
+    <h2>Pick yours</h2>
+    <div class="choices" role="group" aria-label="Finish">
+      <button type="button" data-finish="chalk" aria-pressed="true" style="--sw:#bdb29d"><b>Chalk</b>quiet studio</button>
+      <button type="button" data-finish="midnight" aria-pressed="false" style="--sw:#172a57"><b>Midnight</b>late session</button>
+      <button type="button" data-finish="terracotta" aria-pressed="false" style="--sw:#a63d2a"><b>Terracotta</b>warm evening</button>
+    </div>
+  </div></section>
+
+  <section id="type"><div class="pin">
+    <p class="meta">Chapter eleven<br>Your turn</p>
+    <div class="test">
+      <p class="test-head"><b>Typing test</b><span class="for-keys">Type it on your own keyboard. The next key glows on the model.</span><span class="for-touch">Tap the sentence to type it. The next key glows on the model.</span></p>
+      <p id="sentence" aria-label="Type: slow mornings make the best keystrokes"></p>
+      <i class="track"><i id="progress"></i></i>
+      <p class="test-foot"><span id="status" aria-live="polite"></span><span class="speed">Speed <b id="wpm">–</b> words per minute</span><button type="button" id="restart">Restart</button></p>
+    </div>
+  </div></section>
+
+  <section id="flat" style="--len:200vh"><div class="pin">
+    <p class="meta">Chapter twelve<br>Everything<br>in the box</p>
+    <h2>Every<br>piece</h2>
+  </div></section>
+
+  <section id="outro"><div class="pin">
+    <p class="lead">Built to be opened again. A concept project, not a product on sale.</p>
+    <p class="meta"><a href="#hero">Back to top</a></p>
+    <h2 class="mark"><svg class="wordmark" viewBox="0 0 120 36" role="img" aria-label="ochre"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="3" y="17" width="14" height="14" rx="5.5"/><path d="M40 19.5C38.5 17.8 37 17 34 17H32C28.5 17 26 19.5 26 23V25C26 28.5 28.5 31 32 31H34C37 31 38.5 30.2 40 28.5"/><path d="M47 4V34M47 23C47 19.5 49.5 17 53 17H55C58.5 17 61 19.5 61 23V34"/><path d="M69 14V34M69 24C69 19.5 72 17 76 17H79"/><path d="M85 24H99V23C99 19.5 96.5 17 93 17H91C87.5 17 85 19.5 85 23V25C85 28.5 87.5 31 91 31H94C96 31 97.5 30.5 98.5 29.5"/></g><rect class="cursor" x="106" y="28" width="13" height="6"/></svg></h2>
+  </div></section>
+</main>
+<p id="hint" hidden>Drag to rotate. Click the keys or type on your own keyboard.</p>
+<p id="fail" hidden>This page needs WebGL to show the keyboard.</p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
