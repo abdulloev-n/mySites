@@ -375,24 +375,31 @@ export function buildBoard(scene) {
     foot.position.set(x, -0.16, z);
     L.case.add(foot);
   });
-  const badge = box(5, 0.05, 1.8, M.plate, 0.02);
-  badge.position.set(0, -0.11, 0);
-  const print = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.6, 1.15),
-    new THREE.MeshBasicMaterial({
-      transparent: true,
-      map: paint(512, 128, (x) => {
-        x.fillStyle = '#17181a';
-        x.font = "900 70px 'Inter Tight', system-ui, sans-serif";
-        x.textAlign = 'center';
-        x.textBaseline = 'middle';
-        x.fillText('OCHRE 65', 256, 66);
-      }),
-    }),
-  );
-  print.rotation.x = Math.PI / 2;
-  print.position.set(0, -0.14, 0);
-  L.case.add(badge, print);
+  // the wordmark printed straight onto the underside, same letterforms as the header
+  const mark = (draw) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(1024, 308, (x) => {
+    x.scale(1024 / 120, 1024 / 120);
+    draw(x);
+  }) });
+  const logo = mark((x) => {
+    x.strokeStyle = '#fff';
+    x.lineWidth = 6;
+    const o = new Path2D();
+    o.roundRect(3, 17, 14, 14, 5.5);
+    x.stroke(o);
+    ['M40 19.5C38.5 17.8 37 17 34 17H32C28.5 17 26 19.5 26 23V25C26 28.5 28.5 31 32 31H34C37 31 38.5 30.2 40 28.5',
+      'M47 4V34M47 23C47 19.5 49.5 17 53 17H55C58.5 17 61 19.5 61 23V34',
+      'M69 14V34M69 24C69 19.5 72 17 76 17H79',
+      'M85 24H99V23C99 19.5 96.5 17 93 17H91C87.5 17 85 19.5 85 23V25C85 28.5 87.5 31 91 31H94C96 31 97.5 30.5 98.5 29.5',
+    ].forEach((d) => x.stroke(new Path2D(d)));
+  });
+  const cursor = mark((x) => { x.fillStyle = '#e0503c'; x.fillRect(106, 28, 13, 6); });
+  for (const m of [logo, cursor]) {
+    const print = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 5.4 * (308 / 1024)), m);
+    print.rotation.x = Math.PI / 2;
+    print.position.set(0, -0.108, 0);
+    L.case.add(print);
+    extras.push(print);
+  }
 
   /* switches fall into place: d runs 0..1 */
   const stagger = (d, k) => {
@@ -441,7 +448,7 @@ export function buildBoard(scene) {
   dim([-9.9, -0.1, 2.85], [-9.9, 1.6, 2.85], [0.45, 0, 0]);
   board.add(dims);
 
-  return { occlusion, board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims };
+  return { logo, occlusion, board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims };
 }
 
 /* ---------- one large switch ---------- */

@@ -14,6 +14,13 @@ const FLOOR = -0.25;
 
 const canvas = $('#scene');
 const touch = matchMedia('(pointer: coarse)').matches; // phones get a lighter render
+// let the loader paint between the heavy steps (a timer, so it also runs in a hidden tab)
+const step = async (percent) => {
+  window.loaderStep?.(percent);
+  await new Promise((done) => setTimeout(done, 60));
+};
+await step(66);
+
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -30,6 +37,8 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 await document.fonts.load("900 100px 'Inter Tight'").catch(() => {});
 await document.fonts.load("700 40px 'Inter Tight'").catch(() => {});
 
+await step(72);
+
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.background = new THREE.Color();
@@ -38,9 +47,9 @@ const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 300);
 
 /* ---------- finishes ---------- */
 const FINISHES = {
-  chalk: { brand: 0xbdb29d, deep: 0x302f2b, sun: 0.74, cap: 0xf6f1e6, mod: 0x55534d, accent: 0xc8432b, light: 0xff6a45, case: 0xd9d3c5, ink: '#241c12', capInk: 0x34322c, modInk: 0xf6f1e6 },
-  midnight: { brand: 0x172a57, deep: 0x0b1330, sun: 1, cap: 0xf1e6d0, mod: 0x3b4766, accent: 0xff7a2f, light: 0xff7a2f, case: 0x252b3b, ink: '#fbf0da', capInk: 0x1c2540, modInk: 0xf4f0e6 },
-  terracotta: { brand: 0xa63d2a, deep: 0x3a1610, sun: 0.9, cap: 0xf5eadc, mod: 0x3b2320, accent: 0x23456e, light: 0x6fb4ff, case: 0x2b1b19, ink: '#fdf1e4', capInk: 0x3b2320, modInk: 0xf5eadc },
+  chalk: { brand: 0xbdb29d, deep: 0x302f2b, sun: 0.74, cap: 0xf6f1e6, mod: 0x55534d, logo: 0x34322c, accent: 0xc8432b, light: 0xff6a45, case: 0xd9d3c5, ink: '#241c12', capInk: 0x34322c, modInk: 0xf6f1e6 },
+  midnight: { brand: 0x172a57, deep: 0x0b1330, sun: 1, cap: 0xf1e6d0, mod: 0x3b4766, logo: 0xf1e6d0, accent: 0xff7a2f, light: 0xff7a2f, case: 0x252b3b, ink: '#fbf0da', capInk: 0x1c2540, modInk: 0xf4f0e6 },
+  terracotta: { brand: 0xa63d2a, deep: 0x3a1610, sun: 0.9, cap: 0xf5eadc, mod: 0x3b2320, logo: 0xf5eadc, accent: 0x23456e, light: 0x6fb4ff, case: 0x2b1b19, ink: '#fdf1e4', capInk: 0x3b2320, modInk: 0xf5eadc },
 };
 let finish = FINISHES.chalk;
 
@@ -65,7 +74,7 @@ sun.shadow.normalBias = 0.02;
 sun.shadow.radius = 3;
 const fill = new THREE.DirectionalLight(0xfff0dc, 0.7);
 fill.position.set(8, 10, 12);
-const under = new THREE.DirectionalLight(0xffffff, 4);
+const under = new THREE.DirectionalLight(0xffffff, 2.2);
 under.position.set(5, -12, 4);
 under.visible = false;
 scene.add(sun, sun.target, fill, under);
@@ -112,11 +121,15 @@ const glow = flatPlane(28, 15, 0.02, paint(256, 128, (x) => {
   x.fillRect(46, 40, 164, 48);
 }), { blending: THREE.AdditiveBlending, toneMapped: false });
 
+await step(80);
+
 /* ---------- model ---------- */
-const { occlusion, board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims } = buildBoard(scene);
+const { logo, occlusion, board, L, caps, leds, lines, extras, stagger, dropSwitches, popOf, popPads, dims } = buildBoard(scene);
 const hiMat = new THREE.MeshStandardMaterial({ color: 0xffb000, emissive: 0xff9a00, emissiveIntensity: 0.45, roughness: 0.5 });
 const big = buildSwitch(scene);
 const setCable = buildCable(board);
+
+await step(88);
 
 /* ---------- giant name standing in the room ---------- */
 const titleMat = new THREE.MeshBasicMaterial({
@@ -315,6 +328,7 @@ function apply(time) {
   M.accent.color.set(finish.accent);
   M.case.color.set(finish.case);
   M.cable.color.set(finish.accent);
+  logo.color.set(finish.logo);
   big.capMat.color.set(finish.accent);
   big.stemMat.color.set(finish.accent);
   caps.forEach((cap) => {
@@ -682,6 +696,14 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
+drawSentence();
+sample(y);
+apply(0);
+await step(94);
+// shaders compile off the main thread before the first real frame
+await renderer.compileAsync(scene, camera);
+renderer.render(scene, camera);
+await step(98);
 renderer.setAnimationLoop((time) => {
   const k = 1 - Math.exp(-Math.min(time - last, 250) / 150);
   last = time;
@@ -714,8 +736,4 @@ renderer.setAnimationLoop((time) => {
   pinTags();
 });
 
-drawSentence();
-sample(y);
-apply(0);
-renderer.compile(scene, camera);
 document.body.classList.add('ready');

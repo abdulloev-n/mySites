@@ -11,6 +11,10 @@
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="model.js">
+<link rel="modulepreload" href="sound.js">
 </head>
 <body>
 <div id="loader" aria-hidden="true">
@@ -20,21 +24,30 @@
   <i class="load-bar"></i>
 </div>
 <script>
-// counts on its own, so it moves while the 3D modules are still downloading
+// the intro plays on an idle main thread; the 3D code is only run after it
 (() => {
   const loader = document.getElementById('loader');
+  const count = loader.querySelector('.load-count');
   const start = performance.now();
+  let target = 60;
   let shown = 0;
-  const timer = setInterval(() => {
-    const ready = document.body.classList.contains('ready');
-    const goal = Math.min((performance.now() - start) / 2000, ready ? 1 : 0.92) * 100;
-    shown = Math.min(goal, shown + 2.5);
-    loader.style.setProperty('--p', shown / 100);
-    loader.querySelector('.load-count').textContent = Math.floor(shown);
-    if (shown < 100) return;
+  window.loaderStep = (percent) => { target = percent; tick(); };
+  function tick() {
+    const intro = Math.min(1, (performance.now() - start) / 1500) * 60;
+    const goal = document.body.classList.contains('ready') ? 100 : Math.max(intro, target > 60 ? target : 0);
+    shown = Math.min(goal, shown + Math.max(1, (goal - shown) * 0.18));
+    count.textContent = Math.floor(shown);
+    loader.style.setProperty('--p', Math.max(shown, target > 60 ? target : 0) / 100);
+    if (shown < 100 || loader.classList.contains('done')) return;
     clearInterval(timer);
     setTimeout(() => loader.classList.add('done'), 250);
-  }, 30);
+  }
+  const timer = setInterval(tick, 30);
+  setTimeout(() => import('./main.js').catch(() => {
+    clearInterval(timer);
+    loader.remove();
+    document.getElementById('fail').hidden = false;
+  }), 1600);
 })();
 </script>
 <canvas id="scene" aria-label="3D keyboard that comes apart and goes back together as you scroll"></canvas>
@@ -173,6 +186,5 @@
 </main>
 <p id="hint" hidden>Drag to rotate. Click the keys or type on your own keyboard.</p>
 <p id="fail" hidden>This page needs WebGL to show the keyboard.</p>
-<script type="module" src="main.js"></script>
 </body>
 </html>
