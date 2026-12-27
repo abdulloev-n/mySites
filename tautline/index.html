@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tautline: from factory floor to warehouse door</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Mona+Sans:wdth,wght@75..125,200..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 15h18l-2.5 5h-13zM6 15v-5h12v5M9 10V6h6v4M12 3v3"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 12c0-1-1-1.6-2-1.6h-4.6L9.6 3.6H7.8l2.4 6.8H6L4.2 8.2H2.8L4 12l-1.2 3.8h1.4L6 13.600h4.2l-2.400 6.800h1.800l4.800-6.800H19c1 0 2-.6 2-1.6z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 4h6l-1 8h3a2 2 0 012 2v2H5v-2a2 2 0 012-2h3zM4 20h16"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Main">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Tautline home"><span class="wm">tautl<span class="ci">ı</span>ne</span></a>
+    <div class="links"><a class="u" href="#services">Services</a><a class="u" href="#cases">Cases</a><a class="u" href="#how">How it works</a><a class="u" href="#track">Track</a></div>
+    <a class="btn sm" href="#contact"><span>Get a quote</span></a>
+  </div>
+</nav>
+
+<div class="page" id="top">
+<header class="hero">
+  <h1 class="line first">From factory <b>floor</b></h1>
+  <div class="art" id="art"><svg id="map" role="img" aria-label="Five tangled supplier routes straighten into one route to Rotterdam"></svg></div>
+  <p class="line second">to warehouse <b>door</b></p>
+  <div class="base">
+    <p class="since">Freight forwarding<br>since 2012</p>
+    <div class="right">
+      <p>Ocean, air, road and customs.<br>Booked and tracked in one platform.</p>
+      <div class="cta"><a class="u more" href="#cases">See customer stories</a><a class="btn lg" href="#contact"><span>Get a quote</span></a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec clients" id="clients">
+  <h2>Trusted by importers <b>across Europe</b></h2>
+  <div class="time"><div class="axis" aria-hidden="true"><div id="axis"></div></div><ul id="rows"></ul></div>
+  <dl class="stats">
+    <div><dt>shipments a year</dt><dd data-n="1200" data-s="+">1,200+</dd></div>
+    <div><dt>countries</dt><dd data-n="40">40</dd></div>
+    <div><dt>on-time delivery</dt><dd data-n="96" data-s="%">96%</dd></div>
+  </dl>
+</section>
+
+<section class="sec services" id="services">
+  <h2>Every service <b>for your freight</b></h2>
+  <ul id="svc"></ul>
+</section>
+
+<section class="sec cases" id="cases">
+  <h2>Customer <b>stories</b></h2>
+
+  <article class="card c1" style="--i:0">
+    <div class="meta"><span>Ocean, consolidation</span><span>1 / 4</span></div>
+    <div class="txt">
+      <h3>Norrvik Home</h3><p class="metric">23% lower freight cost per item</p>
+      <p class="desc">We consolidate 14 suppliers in Ningbo and ship one full container every week instead of several half empty ones.</p>
+      <ul class="tags"><li>Ocean</li><li>Consolidation</li><li>Warehousing</li></ul>
+      <a class="go" href="#contact">Get a quote for a route like this <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="scene s1" data-scene="load" aria-hidden="true">
+      <div class="big"><b data-out="n">14</b><span>suppliers in one container,<br>sailing every Friday</span></div>
+      <div class="hold" data-out="hold"></div>
+    </div>
+  </article>
+
+  <article class="card c2" style="--i:1">
+    <div class="meta"><span>Road, chilled goods</span><span>2 / 4</span></div>
+    <div class="txt">
+      <h3>Bellamar Foods</h3><p class="metric">99.6% of loads in temperature range</p>
+      <p class="desc">Temperature is logged from the line to the shelf, and the client sees the same log we do.</p>
+      <ul class="tags"><li>Road</li><li>Reefer</li><li>Monitoring</li></ul>
+      <a class="go" href="#contact">Get a quote for a route like this <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="scene s2" data-scene="cold" aria-hidden="true">
+      <div class="big"><b data-out="temp">3.8°</b><span>live reading, trailer 12,<br>logged every 5 minutes</span></div>
+      <div class="plot"><svg class="chart" viewBox="0 0 400 180" preserveAspectRatio="none">
+        <rect class="band" x="0" y="34" width="400" height="112"/><path data-out="line" class="temp"/>
+      </svg><span class="lim hi">6 °C</span><span class="lim lo">2 °C</span></div>
+    </div>
+  </article>
+
+  <article class="card c3" style="--i:2">
+    <div class="meta"><span>Air, spare parts</span><span>3 / 4</span></div>
+    <div class="txt">
+      <h3>Kesten Tools</h3><p class="metric">Spare parts delivered in 18 hours</p>
+      <p class="desc">A standing air and road plan for the parts that would otherwise stop a production line.</p>
+      <ul class="tags"><li>Air</li><li>Road</li><li>Priority</li></ul>
+      <a class="go" href="#contact">Get a quote for a route like this <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="scene s3" data-scene="air" aria-hidden="true">
+      <div class="big"><b data-out="h">0 h</b><span>from order<br>to the factory floor</span></div>
+      <svg class="arc" viewBox="0 0 400 184">
+        <path class="ghost" d="M24 140Q200 -44 376 140"/><path data-out="trail" class="trail" pathLength="1" d="M24 140Q200 -44 376 140"/>
+        <circle cx="24" cy="140" r="7"/><circle cx="376" cy="140" r="7"/>
+        <g data-out="plane"><circle r="19" class="halo"/><use href="#i-plane" x="-13" y="-13" width="26" height="26"/></g>
+        <text x="24" y="178">Stuttgart</text><text x="376" y="178" text-anchor="end">Tallinn</text>
+      </svg>
+      <ol data-out="log"><li><b>16:00</b>Ordered</li><li><b>19:30</b>Airborne</li><li><b>07:00</b>Landed</li><li><b>10:00</b>On site</li></ol>
+    </div>
+  </article>
+
+  <article class="card c4" style="--i:3">
+    <div class="meta"><span>Customs, batteries</span><span>4 / 4</span></div>
+    <div class="txt">
+      <h3>Oru Cycles</h3><p class="metric">Customs hold cut from 4 days to 1</p>
+      <p class="desc">Dangerous goods documents are prepared once and reused for every shipment.</p>
+      <ul class="tags"><li>Customs</li><li>Dangerous goods</li></ul>
+      <a class="go" href="#contact">Get a quote for a route like this <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="scene s4" data-scene="race" aria-hidden="true">
+      <div class="big"><b data-out="day">Day 0</b><span>two shipments,<br>one customs desk</span></div>
+      <div class="lane"><span class="name">Before</span><div class="track"><i></i><i></i><i></i><i></i><span class="box" data-out="slow"></span></div><em data-out="slowTag">Waiting</em></div>
+      <div class="lane fast"><span class="name">With Tautline</span><div class="track"><i></i><i></i><i></i><i></i><span class="box" data-out="quick"></span></div><em data-out="quickTag">Waiting</em></div>
+    </div>
+  </article>
+</section>
+
+<section class="how" id="how">
+  <div class="pin">
+    <h2>How it <b>works</b></h2>
+    <div class="how-grid"><ol id="steps"></ol><canvas id="flow" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+
+<section class="sec platform" id="track">
+  <h2>One view of <b>every shipment</b></h2>
+  <div class="bento">
+    <div class="tile route">
+      <div class="head"><div class="tabs" id="tabs" role="group" aria-label="Shipments"></div><p class="eta" id="eta"></p></div>
+      <div class="way">
+        <i class="fill" aria-hidden="true"></i>
+        <ol id="stops"></ol>
+        <input type="range" id="range" min="0" max="1000" value="0" aria-label="Shipment progress">
+        <span class="veh" aria-hidden="true"><svg class="i"><use id="vicon" href="#i-ship"/></svg></span>
+      </div>
+      <p class="what" id="what"></p>
+    </div>
+    <div class="tile">
+      <h3>Latest update</h3>
+      <p class="msg" id="toast" aria-live="polite"></p>
+    </div>
+    <div class="tile">
+      <h3>Documents</h3>
+      <ul id="docs"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div>
+    <h2>Ready <b>to ship?</b></h2>
+    <ul>
+      <li><svg class="i"><use href="#i-check"/></svg>Free route review</li>
+      <li><svg class="i"><use href="#i-check"/></svg>No commitment</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Reply in one working day</li>
+    </ul>
+  </div>
+  <form id="quote">
+    <label>From<input name="from" required placeholder="Ningbo" autocomplete="off"></label>
+    <label>To<input name="to" required placeholder="Rotterdam" autocomplete="off"></label>
+    <fieldset><legend>Mode</legend>
+      <label><input type="radio" name="mode" value="Ocean" checked><span>Ocean</span></label>
+      <label><input type="radio" name="mode" value="Air"><span>Air</span></label>
+      <label><input type="radio" name="mode" value="Road"><span>Road</span></label>
+    </fieldset>
+    <label class="wide">Work email<input type="email" name="email" required placeholder="you@company.com" autocomplete="email"></label>
+    <button class="btn lg" type="submit"><span>Get a quote</span></button>
+    <p class="done" role="status" hidden></p>
+  </form>
+</section>
+</main>
+</div>
+
+<footer class="foot" id="foot">
+  <div class="inner">
+    <div class="cols">
+      <div><h4>Visit</h4><p>Waalhaven Zuidzijde 21<br>Rotterdam, Netherlands</p></div>
+      <div><h4>Hours</h4><p>Mon to Fri, 08:00 to 18:00<br>Rotterdam <time id="clock">--:--</time></p></div>
+      <div><h4>Say hello</h4><p><a class="u" href="mailto:hello@tautline.example">hello@tautline.example</a></p></div>
+      <form id="news"><h4>Rate updates, monthly</h4><div><input type="email" required placeholder="you@company.com" aria-label="Email for rate updates"><button class="btn sm light" type="submit"><span>Join</span></button></div><p role="status" hidden>Done. Next update lands on the 1st.</p></form>
+    </div>
+    <div class="row">
+      <nav aria-label="Footer"><a class="u" href="#services">Services</a><a class="u" href="#cases">Cases</a><a class="u" href="#how">How it works</a><a class="u" href="#track">Track</a></nav>
+      <a class="u" href="#top">Back to top <svg class="i"><use href="#i-up"/></svg></a>
+    </div>
+    <p class="giant wm" aria-hidden="true">tautl<span class="ci">ı</span>ne</p>
+    <p class="copy">© 2026 Tautline. Freight forwarding.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
