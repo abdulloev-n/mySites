@@ -187,6 +187,19 @@ h2{position:absolute;left:0;right:0;bottom:3vh;text-align:center;font-weight:900
   .meta{display:none}
   .lead,#hero .lead{right:3vw;font-size:17px}
   #mute,#page{display:none}
+  /* a phone shows the keyboard, a heading and what can be touched */
+  #keycaps .lead,#board .lead,#night .lead,#finish .lead,#keycaps .giant,
+  .head p,.list span,.curve,.specs,#steps,#status,.test-head .for-keys{display:none}
+  .list li{padding:4px 0;border:0}
+  .copy{bottom:3vh}
+  #travel .giant{bottom:12vh;font-size:26vw;left:0;right:0;text-align:center}
+  .head{top:11vh}
+  .head h2{font-size:9vw}
+  .test{top:10vh;padding:14px 16px}
+  .test-head span{font-size:12px}
+  #sentence{font-size:23px;margin:10px 0}
+  .test-foot{margin-top:8px}
+  .speed b{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

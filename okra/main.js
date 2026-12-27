@@ -149,7 +149,7 @@ scene.add(title);
 const BASE = {
   cam: [0, 17, 25], at: [0, 1.4, 0], sx: 0, sy: 0, bg: 'brand', sun: 3.4, env: 0.5, fill: 0.7,
   spread: 0, lift: 0, hero: 0, open: 0, press: 0, xray: 0, leds: 0, night: 0, flat: 0,
-  drop: 1, snap: 1, cable: 0, title: 0, yaw: 0, bare: 0, gap: 0, pop: 1,
+  drop: 1, snap: 1, cable: 0, title: 0, yaw: 0, bare: 0, gap: 0, pop: 1, turn: 0, fit: 0, shift: 0,
 };
 const S = (o) => ({ ...BASE, ...o });
 const travel = { cam: [0, 6, 19], at: [0, 3, 0], hero: 1, open: 0.12, sx: 0.04, yaw: 0.78, bg: 'deep', sun: 2.6 };
@@ -188,6 +188,18 @@ const STORY = {
   flat: [S({ cam: [0, 62, 9], at: [0, 0, 0], flat: 1, sun: 2.8 }), S({ cam: [0, 58, 20], at: [0, 0, 0], flat: 1, sun: 2.8 })],
   outro: [S({ cam: [-12, 15, 26], at: [0, 1, 0], sy: 0.12, cable: 1 })],
 };
+
+// phones: the board turns towards the long side of the screen and fills it.
+// turn: rotation of the board; fit: how many world units the screen width shows;
+// shift: how far the picture moves up (negative: down), as a share of the screen height
+const PHONE = {
+  hero: [1.3, 10.6, 0.01], layers: [0.3, 16, -0.12], keycaps: [1.05, 13.5, 0.03], switch: [0, 6.6, 0.07], travel: [0, 6.6, 0.07],
+  sound: [1.3, 11, 0], xray: [1.05, 13, 0.02], board: [1.2, 12.8, 0.04], build: [1.1, 13, 0], night: [1.25, 11.5, 0.03],
+  finish: [1.3, 11, 0], type: [1.3, 11.5, -0.24], flat: [0, 20, -0.06], outro: [1.2, 13, 0.1],
+};
+for (const [id, [turn, fit, shift]] of Object.entries(PHONE)) STORY[id] = STORY[id].map((state) => ({ ...state, turn, fit, shift }));
+// on a phone the laid out parts stand in one column
+const COLUMN = { caps: [0, -1.1, -13], switches: [0, -0.7, -6.5], plate: [0, -0.6, 0], pcb: [0, -0.35, 6.5], case: [0, 0, 13] };
 
 const sections = $$('main > section');
 let anchors = [];
@@ -230,6 +242,8 @@ function sample(y) {
 let aspect = 1;
 const narrow = () => aspect < 0.9;
 const farness = () => Math.max(1, 1.45 / aspect);
+// how much further than designed the camera stands: on phones it is set by what must fit the width
+const reach = (s, cam, at) => (narrow() ? s.fit / (2 * Math.hypot(...cam.map((v, i) => v - at[i])) * Math.tan(THREE.MathUtils.degToRad(14)) * aspect) : farness());
 
 // where each layer lands when everything is laid out side by side
 const FLAT = { caps: [-9.2, -1.1, -7], switches: [9.2, -0.7, -7], plate: [-9.2, -0.6, 0], pcb: [9.2, -0.35, 0], case: [0, 0, 7] };
@@ -241,8 +255,9 @@ function apply(time) {
   scene.background.copy(s.color);
   scene.fog.color.copy(s.color);
   // narrow screens stand further back, so the fog has to move with them
-  scene.fog.near = 80 * farness();
-  scene.fog.far = 150 * farness();
+  const away = reach(s, s.cam, s.at);
+  scene.fog.near = 80 * away;
+  scene.fog.far = 150 * away;
   room.material.color.copy(s.color);
   sun.intensity = s.sun * finish.sun;
   fill.intensity = s.fill;
@@ -260,7 +275,7 @@ function apply(time) {
   big.pose(s.open, s.press);
 
   for (const name in L) {
-    const f = FLAT[name];
+    const f = (narrow() ? COLUMN : FLAT)[name];
     L[name].position.set(f[0] * s.flat, LIFT[name] * s.spread * (1 + s.gap) * (1 - s.flat) + f[1] * s.flat, f[2] * s.flat);
   }
   dropSwitches(s.drop);
@@ -340,12 +355,13 @@ function apply(time) {
 
   // camera; the view offset slides the subject on screen without changing perspective
   at.set(...s.at);
-  camera.position.set(...s.cam).sub(at).multiplyScalar(farness()).add(at);
+  camera.position.set(...s.cam).sub(at).multiplyScalar(away).add(at);
+  board.rotation.y = narrow() ? s.turn : 0;
   camera.lookAt(at);
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
   const sx = narrow() ? 0 : s.sx;
-  const sy = narrow() ? s.sy + (s.title > 0.5 ? 0 : 0.07) : s.sy;
+  const sy = narrow() ? s.shift : s.sy;
   camera.setViewOffset(w, h, -sx * w, sy * h, w, h);
 
   titleMat.opacity = s.title;
@@ -356,7 +372,7 @@ function apply(time) {
 function placeTitle() {
   const eye = new THREE.PerspectiveCamera(28, aspect, 0.1, 300);
   const target = new THREE.Vector3(...BASE.at);
-  eye.position.set(...BASE.cam).sub(target).multiplyScalar(farness()).add(target);
+  eye.position.set(...BASE.cam).sub(target).multiplyScalar(reach(STORY.hero[0], BASE.cam, BASE.at)).add(target);
   eye.lookAt(target);
   eye.updateMatrixWorld();
   const dist = eye.position.distanceTo(target) + 5;
@@ -561,7 +577,7 @@ let exploring = false;
 // the camera flies to a view along an arc around the board, never through it
 let flight = null;
 function look(name, instant = false) {
-  const far = farness();
+  const far = narrow() ? 1.65 : farness();
   controls.target.set(0, 0.6, 0);
   controls.minDistance = 14 * far;
   controls.maxDistance = 45 * far;
