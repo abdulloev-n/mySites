@@ -8,7 +8,7 @@
   /* shown for a missing address deeper than the site root: point relative links back at the root
      (a github.io project site lives one folder down, a domain of its own at "/") */
   (() => {
-    if (location.protocol === 'file:') return;
+    if (location.protocol === 'file:' || location.pathname.endsWith('/404.html')) return; // opened by its own name: links already work
     const parts = location.pathname.split('/');
     const root = location.hostname.endsWith('.github.io') && parts.length > 2 ? `/${parts[1]}/` : '/';
     if (location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1) === root) return;
