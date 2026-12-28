@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=6">
+<title>The hall in 3D — Ayni Theatre (concept)</title>
+</head>
+<body class="viewer">
+<main class="hall full" id="viewer"><div class="stage"></div><a class="close" href="index.html">Close ✕</a><button class="hide" type="button" aria-pressed="false">Hide panel</button><div class="panel"><div class="hd"><span class="label">Main stage</span><h1>Your seat</h1></div><div class="plan"></div><span></span></div></main>
+<script src="hall3d.js?v=3"></script>
+<script src="site.js?v=3"></script>
+<script>
+const h=hall($('#viewer'),{sold:false,onPick:(s,look)=>look(s)});
+const want=h.svg.querySelector(`[data-key="${(param('seat')||'').replace(/[^\d-]/g,'')}"]`);if(want)h.look(want);
+$('.close').onclick=e=>{if(document.referrer.startsWith(location.origin)){e.preventDefault();history.back()}};
+$('.hide').onclick=e=>{const off=$('#viewer').classList.toggle('clean');e.target.textContent=off?'Show panel':'Hide panel';e.target.setAttribute('aria-pressed',off)};
+</script>
+</body>
+</html>

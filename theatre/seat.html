@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="pages.css?v=4">
+<title>Your seat — Ayni Theatre (concept)</title>
+</head>
+<body>
+<main><section class="hall" id="hall"><div class="stage"></div><div class="panel"><div class="hd"><span class="label" id="when"></span><h1 id="name"></h1></div><div class="plan"></div></div></section><section class="order"><div><span class="label">Performance</span><details class="pick" id="pick"><summary></summary><ul></ul></details></div><div><span class="label">Your seats, up to 6</span><ul id="mine"></ul><p class="tip" id="tip"></p></div><div class="pay"><span class="label">Total</span><b id="sum">$0</b><a class="btn" id="pay" href="tickets.html" aria-disabled="true">Pay (demo)</a><small>Concept: no money is taken and no card is asked for.</small></div></section></main>
+<script src="hall3d.js?v=3"></script>
+<script src="site.js?v=3"></script>
+<script>
+let x=show(param('id')),d=Math.min(+param('d')||0,x.d.length-1);const picked=new Map();let h;
+const pick=$('#pick');
+const card=(s,i)=>`${shot(s.id)}<span><b>${s.t}</b><small>${s.d[i].join(' · ')}</small></span>`;
+const choose=()=>{$('summary',pick).innerHTML=card(x,d);
+ $('ul',pick).innerHTML=SHOWS.flatMap(s=>s.d.map((v,i)=>`<li><button type="button" data-v="${s.id}:${i}" aria-current="${s.id===x.id&&i===d}">${card(s,i)}</button></li>`)).join('')};
+const draw=()=>{const list=[...picked.keys()];
+ $('#mine').innerHTML=Array.from({length:6},(_,i)=>{if(!list[i])return '<li class="free"></li>';const[r,n]=list[i].split('-');
+  return `<li><button type="button" data-k="${list[i]}" aria-label="Remove row ${r}, seat ${n}"><small>Row ${r}</small><b>${n}</b><i>✕</i></button></li>`}).join('');
+ $('#tip').textContent=list.length?'Press a seat to remove it.':'Click a chair on the map.';
+ $('#sum').textContent='$'+[...picked.values()].reduce((a,b)=>a+b,0);$('#pay').setAttribute('aria-disabled',!picked.size);document.body.classList.toggle('has-seats',picked.size>0)};
+const toggle=s=>{const k=s.dataset.key;if(picked.has(k))picked.delete(k);else if(picked.size<6)picked.set(k,+s.dataset.p);s.classList.toggle('on',picked.has(k));draw()};
+const build=()=>{picked.clear();$('#name').textContent=x.t;$('#when').textContent=x.d[d].join(' · ')+' · Main stage';h=hall($('#hall'),{price:x.price,onPick:(s,look)=>{look(s);toggle(s)}});draw()};
+const old=JSON.parse(localStorage.getItem('tickets')||'[]').find(v=>v.n==param('swap'));
+if(old){const i=x.d.findIndex(v=>v.join(' · ')===old.when);if(i>-1){d=i}}
+choose();build();
+if(old)old.seats.forEach(k=>{const s=h.svg.querySelector(`[data-key="${k}"]:not(.sold)`);if(s){toggle(s);h.look(s)}});
+const want=h.svg.querySelector(`[data-key="${(param('seat')||'').replace(/[^\d-]/g,'')}"]:not(.sold)`);if(want){toggle(want);h.look(want)}
+$('ul',pick).onclick=e=>{const b=e.target.closest('button');if(!b)return;const[i,n]=b.dataset.v.split(':');x=show(i);d=+n;pick.open=false;$('summary',pick).focus();choose();build()};
+addEventListener('click',e=>{if(!pick.contains(e.target))pick.open=false});
+pick.onkeydown=e=>{if(e.key==='Escape'){pick.open=false;$('summary',pick).focus()}};
+$('#mine').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k)toggle(h.svg.querySelector(`[data-key="${k}"]`))};
+$('#pay').onclick=e=>{if(!picked.size){e.preventDefault();return}const t=JSON.parse(localStorage.getItem('tickets')||'[]');const i=t.findIndex(v=>v.n==param('swap'));if(i>-1)t.splice(i,1);t.unshift({n:Date.now(),id:x.id,when:x.d[d].join(' · '),seats:[...picked.keys()],sum:$('#sum').textContent});localStorage.setItem('tickets',JSON.stringify(t))};
+footer();navState();
+</script>
+</body>
+</html>

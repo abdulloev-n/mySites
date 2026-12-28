@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="pages.css?v=4">
+<title>Performance — Ayni Theatre (concept)</title>
+</head>
+<body>
+<main id="show"></main>
+<script src="site.js?v=3"></script>
+<script>
+const x=show(param('id'));document.title=`${x.t} — Ayni Theatre (concept)`;
+$('#show').innerHTML=`<section class="hero">${shot(x.id,x.t)}<div><span class="label">${x.k} · ${x.by}</span><h1>${x.t}</h1></div></section>
+<section class="about"><p class="lead">${x.s}</p><dl><dt class="label">Running time</dt><dd>${x.len}</dd><dt class="label">Tickets</dt><dd>from $${x.price}</dd></dl></section>
+<section class="dates">${x.d.map(([d,t],i)=>`<div class="row"><b>${d}</b><span>${t} · Main stage</span>${btn(`seat.html?id=${x.id}&d=${i}`,'Choose seats','sm')}</div>`).join('')}</section>`;
+footer();navState();
+</script>
+</body>
+</html>

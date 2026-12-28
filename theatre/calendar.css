@@ -1,0 +1,29 @@
+.cal{padding:var(--top) var(--x) var(--sec)}
+.cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:48px}
+.cal-head h1{font-size:var(--h1)}
+.cal-head>div{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.cal-head .tabs{margin:0}
+
+.month{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 24px;border-top:1px solid var(--line);padding:32px 0}
+.month h2{grid-row:1/99;align-self:start;position:sticky;top:96px;font-size:var(--h3)}
+.month h2 small{display:block;margin-top:8px;font-size:var(--xs);letter-spacing:.08em;opacity:.6}
+.night{grid-column:2;display:grid;grid-template-columns:80px 128px minmax(0,1fr) auto;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.night:last-child{border-bottom:0}
+.night[hidden],.month[hidden]{display:none}
+.day b{display:block;font-size:48px;font-weight:800;line-height:.9;letter-spacing:-.03em}
+.day span{display:block;margin-top:4px;text-transform:uppercase;font-size:11px;font-weight:500;letter-spacing:.08em;opacity:.6}
+.night>img{width:128px;height:80px;object-fit:cover}
+.what a{display:block;font-size:clamp(var(--l),1.8vw,32px);font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.025em;transition:color .2s}
+.what a:hover,.night:hover .what a{color:var(--red)}
+.what p{margin-top:8px;opacity:.6}
+.night:hover .btn{background:var(--red);border-color:var(--red);color:var(--white)}
+
+@media(max-width:860px){
+ .cal-head>div{align-items:flex-start}
+ .month{grid-template-columns:1fr}
+ .month h2{grid-row:auto;position:static;margin-bottom:8px}
+ .night{grid-column:1;grid-template-columns:56px minmax(0,1fr);gap:8px 16px}
+ .night .btn{grid-column:2;justify-self:start}
+ .night>img{display:none}
+ .day b{font-size:36px}
+}

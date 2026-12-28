@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="pages.css?v=4">
+<title>Repertoire — Ayni Theatre (concept)</title>
+</head>
+<body>
+<main class="page light"><h1 class="title">Repertoire</h1><div class="tabs" id="tabs"></div><div class="posters" id="list"></div></main>
+<script src="site.js?v=3"></script>
+<script>
+$('#list').innerHTML=SHOWS.map(poster).join('');
+const set=k=>{$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$$('#list>article').forEach(a=>a.hidden=k!=='All'&&a.dataset.k!==k)};
+$('#tabs').innerHTML=['All','Ballet','Opera'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('#tabs').onclick=e=>e.target.dataset.k&&set(e.target.dataset.k);
+set(['Ballet','Opera'].includes(param('k'))?param('k'):'All');footer();navState();
+</script>
+</body>
+</html>

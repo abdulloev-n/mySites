@@ -1,0 +1,154 @@
+/* one system: colours, type scale, page rhythm. Every page takes its numbers from here */
+:root{--ink:#141212;--black:#070606;--red:#ce2a28;--white:#f6f4f1;--line:rgba(246,244,241,.2);--line-strong:rgba(246,244,241,.45);
+ --h1:clamp(48px,11vw,180px);--h2:clamp(40px,6.4vw,96px);--h3:clamp(28px,3vw,48px);--xl:24px;--l:19px;--s:13px;--xs:11px;
+ --x:24px;--sec:clamp(56px,6vw,96px);--top:128px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font:400 15px/1.45 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3,h4{font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.025em}
+.label{text-transform:uppercase;font-size:11px;font-weight:500;letter-spacing:.08em}
+.mark{display:block;fill:none;stroke:currentColor;stroke-width:32.24;stroke-linejoin:miter}
+.light{background:var(--white);color:var(--ink)}
+.col{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%,0 var(--c))}
+
+/* one button for the whole site: a solid pill */
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:var(--white);border-radius:99px;padding:19px 34px;font-weight:500;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--white);color:var(--ink)}
+.light .tabs button,.tabs.light button{border-color:var(--ink)}
+.light .btn:hover{background:var(--ink);color:var(--white)}
+.btn.sm{font-size:var(--s);padding:0 22px;min-height:44px}
+.btn.line{background:transparent;border:1px solid currentColor;color:inherit}
+.btn.line:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;padding:0 24px;color:var(--white);text-transform:uppercase;font-size:12px;font-weight:500;letter-spacing:.06em;transition:background .3s}
+.nav:not(.solid){background:linear-gradient(rgba(12,8,8,.7),transparent)}
+.nav.solid{background:var(--ink)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul:last-child{justify-content:flex-end}
+.nav a{padding:6px 0;border-bottom:2px solid transparent;transition:opacity .2s}
+.nav a:hover{opacity:.6}
+.nav a[aria-current]{border-color:var(--red)}
+.nav .mark{width:64px}
+
+.page{padding:var(--top) var(--x) var(--sec);min-height:80vh}
+.title{font-size:var(--h1);margin-bottom:48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tabs button{border:1px solid var(--line-strong);border-radius:99px;min-height:44px;padding:0 22px;text-transform:uppercase;font-size:var(--xs);font-weight:500;letter-spacing:.08em;transition:background .3s,border-color .3s}
+.tabs button[aria-pressed=true],.light .tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--white)}
+
+/* posters. A file at img/posters/<id>.jpg replaces the drawn one */
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 20px}
+.poster{position:relative;display:block;aspect-ratio:2/3;background:var(--ink);color:var(--white);overflow:hidden;container-type:inline-size}
+.poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.poster:hover>img{transform:scale(1.06)}
+.poster .own{z-index:2}
+.poster::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(10,8,8,.9))}
+.poster .mark{position:absolute;z-index:1;left:6cqw;top:6cqw;width:17cqw}
+.poster h4{position:absolute;z-index:1;left:6cqw;right:4cqw;bottom:6cqw;line-height:.86}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.under b{display:block;font-size:var(--l);font-weight:500}
+
+/* stage view: nothing lies on top of the picture, the plan sits beside it */
+.hall{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100vh;min-height:640px;padding-top:68px;background:var(--black);color:var(--white)}
+.hall .stage{position:relative;overflow:hidden}
+.hall .gl{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.hall .gl:active{cursor:grabbing}
+.hall .gl canvas{display:block}
+.hall .hint{position:absolute;left:var(--x);bottom:var(--x);font-size:var(--xs);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;text-shadow:0 1px 6px #000}
+.hall .nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.hall .drape{margin-top:16px;min-height:44px;padding:0 22px;border:1px solid var(--line-strong);border-radius:99px;color:var(--white);font-size:var(--s);font-weight:500}
+.hall .drape:hover{border-color:var(--white)}
+.hall .panel{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:32px 24px;background:var(--ink);overflow:auto}
+.hall .hd h2,.hall .hd h1{font-size:var(--h3);margin-top:12px}
+.hall svg.map{display:block;width:100%;overflow:visible}
+.hall .map rect{fill:#8d8781;cursor:pointer}
+.hall .map rect:hover,.hall .map rect.on{fill:var(--red)}
+.hall .map rect.on{stroke:var(--white);stroke-width:2}
+.hall .map rect.sold{fill:#3a3533;cursor:not-allowed}
+.hall .read b{display:block;font-size:var(--h3);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:1;margin-top:4px}
+
+footer{background:var(--ink);border-top:1px solid var(--line);padding:var(--sec) var(--x) 0;overflow:hidden}
+.f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:48px}
+.f-top h3{font-size:var(--h2)}
+.f-cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.f-cols>div{padding:24px 16px 56px 0;border-right:1px solid var(--line)}
+.f-cols>div+div{padding-left:20px}
+.f-cols>div:last-child{border:0}
+.f-cols h5{color:var(--red);margin-bottom:16px}
+.f-cols a{display:block;width:fit-content;font-size:var(--l);line-height:1.55;padding:2px 0}
+.f-cols a:hover{color:var(--red)}
+.f-cols p{font-size:var(--l);line-height:1.55}
+.f-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);font-size:11px;opacity:.55}
+.f-word{display:block;width:calc(100% + 8px);margin:8px -4px 0;fill:var(--red)}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important;animation:none!important}}
+/* the hall alone: nothing but the view, a small map and a way out */
+.viewer .nav{display:none}
+.hall.full{grid-template-columns:minmax(0,1fr) 440px;position:fixed;inset:0;height:100%;min-height:0;padding:0}
+.hall.full.clean{grid-template-columns:minmax(0,1fr)}
+.hall.full.clean .panel,.hall.full.clean .hint{display:none}
+.hall.full .panel{padding-top:80px}
+.hall.full .close,.hall.full .hide{position:absolute;top:var(--x);z-index:2;min-height:44px;padding:0 22px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--line-strong);background:rgba(20,18,18,.6);color:var(--white);font-size:var(--s);font-weight:500}
+.hall.full .close{right:var(--x)}.hall.full .hide{left:var(--x)}
+.hall.full .close:hover,.hall.full .hide:hover{border-color:var(--white)}
+
+/* menu: only where five links do not fit */
+.menu,.sheet{display:none}
+.mapbox{position:relative}
+@media(max-width:860px){
+ :root{--x:16px;--top:100px}
+ .nav{font-size:var(--xs)}
+ .nav ul:first-of-type,.nav ul:last-of-type li:not(:last-child){display:none}
+ .nav ul a{display:inline-flex;align-items:center;min-height:44px}
+ .menu{display:inline-flex;align-items:center;justify-self:start;min-height:44px;min-width:44px;text-transform:uppercase;font-size:var(--xs);font-weight:800;letter-spacing:.08em;color:inherit}
+ .nav.open{background:var(--ink)}
+ .sheet{position:fixed;inset:68px 0 0;z-index:19;background:var(--ink);color:var(--white);padding:24px var(--x);overflow:auto}
+ .sheet.open{display:block}
+ .sheet a{display:flex;align-items:center;min-height:72px;border-bottom:1px solid var(--line);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:-.025em}
+ .sheet a[aria-current]{color:var(--red)}
+ .posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+ .under{flex-direction:column;align-items:stretch}
+ .f-cols{grid-template-columns:1fr 1fr}
+ .f-cols>div{padding-bottom:24px}
+ .f-cols>div:nth-child(odd){padding-left:0}
+ .f-cols>div:nth-child(even){border-right:0}
+ .f-cols a{padding:8px 0}
+ /* the view stays on screen while the plan scrolls under it */
+ .hall:not(.full){display:block;height:auto;min-height:0}
+ .hall:not(.full) .stage{position:sticky;top:68px;z-index:3;aspect-ratio:16/10}
+ .hall:not(.full) .panel{overflow:visible}
+ /* chairs big enough for a finger: the plan is larger than its window and pans */
+ .mapbox{overflow:auto;max-height:340px;overscroll-behavior-x:contain}
+ .hall .mapbox svg.map{width:1100px;overflow:hidden}
+ .hall.full{grid-template-columns:1fr;grid-template-rows:48% 52%}
+ .hall.full.clean{grid-template-rows:100%}
+ .hall.full .panel{padding-top:16px;gap:12px}
+ .hall.full .hd h1{display:none}
+ .hall.full .mapbox{max-height:22vh}
+}
+/* beside the view the panel never scrolls: the plan takes whatever height is left */
+@media(min-width:861px){
+ .hall{min-height:520px}
+ .hall .panel{min-height:0;gap:16px;padding-top:24px;padding-bottom:24px}
+ .hall.full .panel{padding-top:80px}
+ .hall .panel>*{flex:none}
+ .hall .panel>.plan{flex:1;min-height:0;display:flex;flex-direction:column}
+ .hall .mapbox{flex:1;min-height:0}
+ .hall svg.map{position:absolute;inset:0;height:100%;overflow:hidden}
+ .hall .hd h1,.hall .hd h2{font-size:min(var(--h3),6.5vh)}
+ .hall .read b{font-size:min(var(--h3),5vh)}
+ .hall .drape{align-self:flex-start}
+}
+/* a phone on its side: the view may not take the whole screen */
+@media(max-width:860px) and (orientation:landscape){
+ .hall:not(.full) .stage{aspect-ratio:auto;height:52svh}
+ .hall:not(.full) .mapbox{max-height:60svh}
+ .hall.full{grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:100%}
+ .hall.full.clean{grid-template-columns:minmax(0,1fr)}
+ .hall.full .panel{padding-top:72px}
+ .hall.full .mapbox{max-height:none;flex:none;height:32svh}
+}
