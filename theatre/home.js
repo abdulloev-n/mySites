@@ -16,7 +16,7 @@ addEventListener('resize',fit);fit();document.fonts.ready.then(fit);
 
 if(!still){
  document.documentElement.classList.add('motion');
- if(!sessionStorage.getItem('seen')){sessionStorage.setItem('seen',1);document.body.insertAdjacentHTML('beforeend',`<div class="intro" aria-hidden="true"><i class="col"></i><i class="col"></i><i class="col"></i>${mark()}</div>`);$('.show').style.setProperty('--d','1.5s')}
+ if($('.intro')){sessionStorage.setItem('seen',1);$('.show').style.setProperty('--d','.6s');setTimeout(()=>$('.intro').remove(),1300)}
  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.3});
  $$('.show').forEach(el=>io.observe(el));
 }
