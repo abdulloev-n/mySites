@@ -14,19 +14,19 @@
 <meta name="description" content="Opera and ballet in Dushanbe: repertoire, calendar and a 3D view from your seat. A concept project.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdulloev-n.github.io/mySites/theatre/show.html">
-<meta property="og:title" content="Performance — Ayni Theatre (concept)">
+<meta property="og:title" content="Performance — Ayni Theatre">
 <meta property="og:description" content="Opera and ballet in Dushanbe: repertoire, calendar and a 3D view from your seat. A concept project.">
 <meta property="og:image" content="https://abdulloev-n.github.io/mySites/theatre/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>Performance — Ayni Theatre (concept)</title>
+<title>Performance — Ayni Theatre</title>
 </head>
 <body>
 <main id="show"></main>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=10"></script>
 <script>
-const x=show(param('id'));document.title=`${x.t} — Ayni Theatre (concept)`;
+const x=show(param('id'));document.title=`${x.t} — Ayni Theatre`;
 $('#show').innerHTML=`<section class="hero">${shot(x.id,x.t)}<div><span class="label">${x.k} · ${x.by}</span><h1>${x.t}</h1></div></section>
 <section class="about"><p class="lead">${x.s}</p><dl><dt class="label">Running time</dt><dd>${x.len}</dd><dt class="label">Tickets</dt><dd>from $${x.price}</dd></dl></section>
 <section class="dates">${x.d.map(([d,t],i)=>`<div class="row"><b>${d}</b><span>${t} · Main stage</span>${btn(`seat.html?id=${x.id}&d=${i}`,'Choose seats','sm')}</div>`).join('')}</section>`;

@@ -39,7 +39,7 @@ function footer(){
    <div><h5 class="label">The house</h5><a href="theatre.html">About the theatre</a><a href="theatre.html#member">Season card</a></div>
    <div><h5 class="label">Find us</h5><p>Dushanbe, Tajikistan<br>Box office from noon</p></div>
   </div>
-  <div class="f-base"><span>Concept project, not the theatre’s official website. Programme, dates and prices are sample content.</span><span>Identity: Sheroz Saifidinov</span></div>
+  <div class="f-base"><span>Design concept, not the theatre’s official website.</span><span>Identity: Sheroz Saifidinov</span></div>
   <svg class="f-word" viewBox="0 0 1000 118" aria-label="Ayni Theatre"><text x="0" y="116" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight,Arial" font-weight="800" font-size="160">AYNI THEATRE</text></svg>
  </footer>`);
 }

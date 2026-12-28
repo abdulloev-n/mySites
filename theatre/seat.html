@@ -14,18 +14,18 @@
 <meta name="description" content="Opera and ballet in Dushanbe: repertoire, calendar and a 3D view from your seat. A concept project.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdulloev-n.github.io/mySites/theatre/seat.html">
-<meta property="og:title" content="Your seat — Ayni Theatre (concept)">
+<meta property="og:title" content="Your seat — Ayni Theatre">
 <meta property="og:description" content="Opera and ballet in Dushanbe: repertoire, calendar and a 3D view from your seat. A concept project.">
 <meta property="og:image" content="https://abdulloev-n.github.io/mySites/theatre/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>Your seat — Ayni Theatre (concept)</title>
+<title>Your seat — Ayni Theatre</title>
 </head>
 <body>
-<main><section class="hall" id="hall"><div class="stage"></div><div class="panel"><div class="hd"><span class="label" id="when"></span><h1 id="name"></h1></div><div class="plan"></div></div></section><section class="order"><div><span class="label">Performance</span><details class="pick" id="pick"><summary></summary><ul></ul></details></div><div><span class="label">Your seats, up to 6</span><ul id="mine"></ul><p class="tip" id="tip"></p></div><div class="pay"><span class="label">Total</span><b id="sum">$0</b><a class="btn" id="pay" href="tickets.html" aria-disabled="true">Pay (demo)</a><small>Concept: no money is taken and no card is asked for.</small></div></section></main>
+<main><section class="hall" id="hall"><div class="stage"></div><div class="panel"><div class="hd"><span class="label" id="when"></span><h1 id="name"></h1></div><div class="plan"></div></div></section><section class="order"><div><span class="label">Performance</span><details class="pick" id="pick"><summary></summary><ul></ul></details></div><div><span class="label">Your seats, up to 6</span><ul id="mine"></ul><p class="tip" id="tip"></p></div><div class="pay"><span class="label">Total</span><b id="sum">$0</b><a class="btn" id="pay" href="tickets.html" aria-disabled="true">Pay</a><small>Demo checkout: no payment is taken.</small></div></section></main>
 <script src="hall3d.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=10"></script>
 <script>
 let x=show(param('id')),d=Math.min(+param('d')||0,x.d.length-1);const picked=new Map();let h;
 const pick=$('#pick');
