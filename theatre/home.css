@@ -67,3 +67,6 @@
  .night{height:36svh;min-height:220px;padding:0 var(--x) 24px}.night h4{color:var(--white)}
  .night p{flex-wrap:wrap;gap:12px;opacity:1;visibility:visible}
 }
+/* on the home page the hall follows other blocks: no strip is kept for the header, the view runs under it */
+#seat.hall{padding-top:0}
+@media(min-width:861px){#seat .panel{padding-top:92px}}
